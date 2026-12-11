@@ -1,1 +1,62 @@
 /* richtext: CMS rich text content (cases) */
+
+/* Formerly Webflow's .w-richtext: clearfix around floated figures */
+.richtext::before,
+.richtext::after {
+  content: " ";
+  grid-area: 1 / 1 / 2 / 2;
+  display: table;
+}
+
+.richtext::after {
+  clear: both;
+}
+
+.richtext ol,
+.richtext ul {
+  overflow: hidden;
+}
+
+.richtext figure {
+  max-width: 60%;
+  position: relative;
+  display: table;
+}
+
+.richtext figure > div {
+  display: inline-block;
+  color: transparent;
+  font-size: 0;
+}
+
+.richtext figure img {
+  width: 100%;
+}
+
+.richtext figure.align-floatleft {
+  float: left;
+  clear: none;
+  margin-right: 15px;
+}
+
+.richtext figure.align-floatright {
+  float: right;
+  clear: none;
+  margin-left: 15px;
+}
+
+.richtext figure.align-center {
+  clear: both;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.richtext figure.align-fullwidth {
+  text-align: center;
+  clear: both;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}

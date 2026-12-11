@@ -1,0 +1,21 @@
+{#- Small label strip at the top of a page. pageTag: { label, class, wrapperClass, nested, links[] } -#}
+{%- if pageTag %}
+<div class="page-tag{% if pageTag.wrapperClass %} {{ pageTag.wrapperClass }}{% endif %}">
+  {%- if pageTag.links %}
+  <div role="list" class="flex-wrapper">
+    {%- for link in pageTag.links %}
+    <div role="listitem">
+      <div class="tag margin-right-m"><a href="{{ link.url }}" style="color:{{ link.color }}" class="tag-link">{{ link.label }}</a></div>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- elif pageTag.nested %}
+  <div>
+    <div class="tag {{ pageTag.class }}">{{ pageTag.label }}</div>
+  </div>
+  {%- else %}
+  <div class="tag {{ pageTag.class }}">{{ pageTag.label }}</div>
+  {%- endif %}
+  {%- if pageTag.duplicateNav %}{% include "partials/nav.njk" %}{% endif %}
+</div>
+{%- endif %}

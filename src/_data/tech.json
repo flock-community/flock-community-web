@@ -1,0 +1,46 @@
+{
+  "ai": {
+    "name": "AI",
+    "icon": "/assets/images/668faa7c21d8a4f9d058a328_Chat GPT.png"
+  },
+  "kotlin": {
+    "name": "Kotlin",
+    "icon": "/assets/images/6128e929c6f5afa8b8bc3684_Kotlin.jpeg"
+  },
+  "springboot": {
+    "name": "Springboot",
+    "icon": "/assets/images/612cb2e3cba59e7033b7b9d6_Springboot.png"
+  },
+  "react": {
+    "name": "React",
+    "icon": "/assets/images/612cb23f20e477f05bbb96f7_React.png"
+  },
+  "scala": {
+    "name": "Scala",
+    "icon": "/assets/images/6128e9558d546877f253eda7_Scala.jpeg"
+  },
+  "node-js": {
+    "name": "Node JS",
+    "icon": "/assets/images/6aaba4fac769a52e90d7580a_nodejs-icon-svgrepo-com.svg"
+  },
+  "storybook": {
+    "name": "Storybook",
+    "icon": "/assets/images/6aaba4710ac5a0474e77268c_storybook-icon-svgrepo-com.svg"
+  },
+  "type-script": {
+    "name": "Type Script",
+    "icon": "/assets/images/6128e99c57d1233a0bbe043f_TypeScript.jpeg"
+  },
+  "web-components": {
+    "name": "Web Components",
+    "icon": "/assets/images/612caf27e8f93d4d5000fcc3_Webcomponents.png"
+  },
+  "java": {
+    "name": "Java",
+    "icon": "/assets/images/6128e89b748e6ba0c936d4c4_Java.jpeg"
+  },
+  "java-script": {
+    "name": "Java Script",
+    "icon": "/assets/images/6128e8f25ab32d11780653c0_JavaScript.jpeg"
+  }
+}
