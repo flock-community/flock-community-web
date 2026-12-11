@@ -1,7 +1,6 @@
 // One-off migration: team members (/werken-bij) -> src/_collections/people/*.md
 //                    blog posts (/blog, /blog-persoonlijk, /blog-technisch) -> src/_collections/posts/*.md
-import { rmSync } from 'node:fs';
-import { load, imagePath, text, writeMarkdown, recordSrcset, saveImageWidths } from './lib.mjs';
+import { clearMarkdown, load, imagePath, text, writeMarkdown, recordSrcset, saveImageWidths } from './lib.mjs';
 
 const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const shown = (el) => el && !/w-condition-invisible|w-dyn-bind-empty/.test(el.getAttribute('class'));
@@ -10,7 +9,7 @@ const file = (src) => imagePath(src);
 
 // --- people
 const PEOPLE = 'src/_collections/people';
-rmSync(PEOPLE, { recursive: true, force: true });
+clearMarkdown(PEOPLE);
 const people = new Map(); // image path -> slug
 load('werken-bij').querySelectorAll('.hero-team_collection-item').forEach((item, i) => {
   const img = item.querySelector('img');
@@ -23,7 +22,7 @@ load('werken-bij').querySelectorAll('.hero-team_collection-item').forEach((item,
 
 // --- posts
 const POSTS = 'src/_collections/posts';
-rmSync(POSTS, { recursive: true, force: true });
+clearMarkdown(POSTS);
 const category = {};
 const summary = {};
 for (const [page, cat] of [['blog-persoonlijk', 'persoonlijk'], ['blog-technisch', 'technisch']]) {

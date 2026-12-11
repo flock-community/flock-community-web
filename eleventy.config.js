@@ -34,6 +34,7 @@ export default function (eleventyConfig) {
 
   const byOrder = (a, b) => a.data.order - b.data.order;
   eleventyConfig.addCollection('postsByDate', (api) => api.getFilteredByTag('posts').sort((a, b) => b.date - a.date));
+  eleventyConfig.addCollection('videosByDate', (api) => api.getFilteredByTag('videos').sort((a, b) => b.date - a.date));
   eleventyConfig.addCollection('eventsOrdered', (api) => api.getFilteredByTag('events').sort(byOrder));
   eleventyConfig.addCollection('casesOrdered', (api) => api.getFilteredByTag('cases').sort((a, b) => a.data.order - b.data.order));
 

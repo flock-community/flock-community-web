@@ -1,0 +1,59 @@
+---
+layout: page.njk
+title: FLOCK. TV - Flock. Community Software Engineering
+description: "Flock.: a community of software engineering consultants helping clients with strategy, architecture, and execution. We listen, advise and implement. Our community offers jobs, events, workshops, and networking opportunities to help you grow your skills and build valuable connections. Join now and Fly High With The FLOCK."
+pageTag: { label: Flock TV, class: green page }
+---
+{%- from "components/youtube.njk" import youtube -%}
+<section class="section padding-top-xl">
+  <header class="container flex-centered">
+    <h1 class="hero-title">Flock. TV</h1>
+  </header>
+  <div class="container">
+    <div>
+      <div role="list" class="grid-2-col">
+        {%- for video in collections.videosByDate %}
+        <div role="listitem" class="video-item">
+          <article class="content animate-in">
+            <div class="box_tag-top">
+              <div class="tag">{{ video.date | dmy }}</div>
+              {%- if video.data.duration %}
+              <div class="tag yellow length">{{ video.data.duration }}</div>
+              {%- endif %}
+            </div>
+            <div class="box">
+              <div class="video-item-title">
+                <h3 class="text-centered">{{ video.data.title }}</h3>
+              </div>
+              <div class="_100-width">
+                {{ youtube(video.data.youtube, video.data.title) }}
+              </div>
+              <div class="video-item-p">
+                {%- if video.data.description %}
+                <p class="text-center text-centered">{{ video.data.description }}</p>
+                {%- endif %}
+              </div>
+            </div>
+          </article>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  {%- set videoSrc = "https://www.dropbox.com/s/z3nhmwiawd05pth/flock-video-slomo-reverse-compressed.mp4?raw=1&autoplay=1" %}{% include "partials/hero-video.njk" %}
+</section>
+<section class="section">
+  <div class="container small">
+    <div class="join">
+      <h3 class="animate-in">Abonneer op ons kanaal</h3>
+      <p class="hero-paragraph wider animate-in"><br>om niks te missen!</p>
+      <a href="https://www.youtube.com/channel/UCDYeplQF72BqZuPLD57o-3Q" target="_blank" class="button custom">
+        <div class="button-content">
+          <div class="text-button">Naar Youtube</div>
+          <img src="/assets/images/62cfcd5261dae945f48c4aea_youtube-icon%201.svg" loading="lazy" alt="" class="y-small">
+          <div class="arrow-small">{% include "icons/arrow-small.svg" %}</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

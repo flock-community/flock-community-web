@@ -1,13 +1,12 @@
 // One-off migration: /events CMS list -> src/_collections/events/*.md
-import { rmSync } from 'node:fs';
-import { load, imagePath, text, writeMarkdown } from './lib.mjs';
+import { clearMarkdown, load, imagePath, text, writeMarkdown } from './lib.mjs';
 
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const shown = (el) => el && !/w-condition-invisible|w-dyn-bind-empty/.test(el.getAttribute('class'));
 const isoDate = (dmy) => { const [d, m, y] = dmy.split('/'); return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`; };
 
 const DIR = 'src/_collections/events';
-rmSync(DIR, { recursive: true, force: true });
+clearMarkdown(DIR);
 load('events').querySelectorAll('.event-item').forEach((item, i) => {
   const [label, date] = item.querySelectorAll('.boxtag-long');
   const title = text(item.querySelector('h3'));

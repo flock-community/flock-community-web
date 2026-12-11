@@ -1,5 +1,5 @@
 // Shared helpers for the one-off content migration scripts.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parse } from 'node-html-parser';
 import TurndownService from 'turndown';
@@ -104,4 +104,10 @@ export function richTextToMarkdown(el) {
   });
   const md = td.turndown(el.innerHTML.replace(/<p><\/p>/g, ''));
   return md.replace(/\n{3,}/g, '\n\n');
+}
+
+/** Remove generated markdown from a collection folder (keeps *.11tydata.js). */
+export function clearMarkdown(dir) {
+  if (!existsSync(dir)) return;
+  for (const f of readdirSync(dir)) if (f.endsWith('.md')) rmSync(`${dir}/${f}`);
 }
