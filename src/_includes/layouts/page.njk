@@ -3,6 +3,8 @@ layout: base.njk
 ---
 {%- if pageTag and pageTag.beforeNav %}{% include "partials/page-tag.njk" %}{% endif %}
 {% include "partials/nav.njk" %}
+{%- if pageWrapper %}<div class="page-wrapper">{% endif %}
 {%- if pageTag and not pageTag.beforeNav %}{% include "partials/page-tag.njk" %}{% endif %}
 {{ content | safe }}
+{%- if pageWrapper %}</div>{% endif %}
 {% include "partials/footer.njk" %}

@@ -46,6 +46,12 @@ export async function contentSnapshot(page) {
     const CLONES = '.swiper-slide-duplicate, .slick-cloned, [data-clone], .w-condition-invisible, .w-dyn-bind-empty';
     const visible = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.closest(CLONES));
     const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+    // text of an element without embedded <script> data (e.g. Webflow lightbox JSON)
+    const textOf = (el) => {
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll('script').forEach((s) => s.remove());
+      return copy.textContent;
+    };
     const SITE_HOSTS = new Set([location.host, 'www.flock.community', 'flock.community']);
     const asset = (u) => {
       if (!u) return '';
@@ -84,7 +90,7 @@ export async function contentSnapshot(page) {
         clones.forEach((c) => { c.style.display = c.dataset.prevDisplay; delete c.dataset.prevDisplay; });
         return lines;
       })(),
-      links: visible('a[href]').map((a) => `${link(a.getAttribute('href'))} | ${norm(a.textContent)}${a.target ? ` [${a.target}]` : ''}`),
+      links: visible('a[href]').map((a) => `${link(a.getAttribute('href'))} | ${norm(textOf(a))}${a.target ? ` [${a.target}]` : ''}`),
       images: visible('img').map((i) => `${asset(i.getAttribute('src'))} | ${i.alt}`),
       embeds: visible('iframe, video source').map((e) => youtubeId(e.getAttribute('src'))),
     };
