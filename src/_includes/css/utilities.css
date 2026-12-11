@@ -54,6 +54,7 @@
 }
 
 .no-events {
+  padding: 10px; /* was Webflow's .w-dyn-empty */
   background-color: var(--color-cyan);
   justify-content: center;
   align-items: center;

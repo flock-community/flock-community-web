@@ -31,6 +31,9 @@ export default function (eleventyConfig) {
     return `${d.getUTCDate()}/${d.getUTCMonth() + 1}/${d.getUTCFullYear()}`;
   });
 
+  // "2024-06-06" -> "June 6, 2024" (Webflow's long date format)
+  eleventyConfig.addFilter('longDate', (value) => new Date(value).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }));
+
   eleventyConfig.addShortcode('image', imageShortcode);
 
   const byOrder = (a, b) => a.data.order - b.data.order;

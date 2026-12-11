@@ -1,0 +1,54 @@
+{#- Hack Days / Community Days building blocks. Import "with context". -#}
+{%- from "components/youtube.njk" import youtube -%}
+
+{#- Carousel slide: a YouTube video or an image. The "/6" counter is fixed text in the original. -#}
+{%- macro daySlide(slide, n) -%}
+{%- set s = slide.data -%}
+{%- set community = s.series == "community-days" -%}
+<div role="listitem" class="swiper-slide">
+  <div class="{{ 'slide' if community else 'com-days-slide' }}">
+    <div class="slider-content swip-slid">
+      <div class="gallery-box com-days">
+        <div class="boxtag-long boxtag-slider com-days">
+          <div class="flex-wrapper"><div>{{ n }}</div><div>/6</div></div>
+        </div>
+        <div class="gallery-pic">
+          {%- if s.youtube %}{{ youtube(s.youtube, "", 0.5620608899297424, "video-com-days") }}{% endif %}
+          {%- if s.image %}{% image s.image, s.imageAlt or s.title, "image_cover", "(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw" if community else "100vw" %}{% endif -%}
+        </div>
+        <div{% if community %} class="div-block-11"{% endif %}>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+        {%- if community %}
+        <img src="/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg" loading="lazy" alt="" class="pattern-dark-lines">
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endmacro -%}
+
+{#- Past edition card -#}
+{%- macro editionCard(edition) -%}
+{%- set e = edition.data -%}
+<div role="listitem" class="event-half">
+  <div class="box_tag-top">
+    <div class="tag yellow length">{{ e.date | longDate }}</div>
+  </div>
+  <div class="box box-dark comdays-box-lastedition">
+    <h3>{{ e.title }}</h3>
+    <div class="edition_hosted-wrap no-marg">
+      <p class="hosted-by-txt">Hosted by</p>
+      {%- for host in e.hosts %}
+      {% image host, "", "hosted-by_img", "(max-width: 767px) 28px, 38px" %}
+      {%- endfor %}
+    </div>
+    <div class="edition-txt-wrap left">
+      {%- if e.link %}<a href="{{ e.link }}" target="_blank" class="button allign-left"><div class="button-content"><div class="text-button">Meer info</div>
+        {%- for p in e.platforms %}<img src="{{ platformIcons[p] }}" loading="lazy" alt="" class="m-small">{% endfor -%}
+        <div class="arrow-small">{% include "icons/arrow-small.svg" %}</div></div></a>{% endif -%}
+    </div>
+  </div>
+</div>
+{%- endmacro -%}
