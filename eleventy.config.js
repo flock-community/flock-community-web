@@ -23,8 +23,16 @@ export default function (eleventyConfig) {
   // technology lookup usable inside macros: {{ (id | tech).icon }}
   eleventyConfig.addFilter('tech', (id) => tech[id] ?? { name: id, icon: '' });
 
+  // "2027-01-31" -> "31/1/2027" (Webflow's d/m/yyyy)
+  eleventyConfig.addFilter('dmy', (value) => {
+    const d = new Date(value);
+    return `${d.getUTCDate()}/${d.getUTCMonth() + 1}/${d.getUTCFullYear()}`;
+  });
+
   eleventyConfig.addShortcode('image', imageShortcode);
 
+  const byOrder = (a, b) => a.data.order - b.data.order;
+  eleventyConfig.addCollection('eventsOrdered', (api) => api.getFilteredByTag('events').sort(byOrder));
   eleventyConfig.addCollection('casesOrdered', (api) => api.getFilteredByTag('cases').sort((a, b) => a.data.order - b.data.order));
 
   return {

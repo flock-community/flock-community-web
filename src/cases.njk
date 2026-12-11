@@ -4,9 +4,9 @@ title: Cases - FLOCK. Community Software Engineering
 description: "Flock.: a community of software engineering consultants helping clients with strategy, architecture, and execution. We listen, advise and implement. Our community offers jobs, events, workshops, and networking opportunities to help you grow your skills and build valuable connections. Join now and Fly High With The FLOCK."
 pageTag: { label: Cases, class: green }
 checks:
-  - Frontrunners in technologie
-  - altijd het beste resultaat
-  - Alle kennis in huis
+  - text: Frontrunners in technologie
+  - text: altijd het beste resultaat
+  - text: Alle kennis in huis
 ---
 {%- from "components/case-card.njk" import caseItem -%}
 <section class="section padding-top-xl">
@@ -17,16 +17,7 @@ checks:
       <p class="hero-paragraph wider animate-in">Optimale oplossingen voor complexe vraagstukken<br>&zwj;<br>React, Vue, Angular, Java, Web Components, Scala, Zio, Springboot, Kotlin<br><br> You name it, we know it!</p>
     </div>
   </div>
-  <div class="container small">
-    <div class="checkbox-wrapper">
-      {%- for check in checks %}
-      <div class="checkbox animate-in">
-        <img src="/assets/images/60e40e9c242bc41f4dd84f9c_Checkmark.svg" loading="lazy" alt="" class="checkmark">
-        <h4 class="checkbox-text">{{ check }}</h4>
-      </div>
-      {%- endfor %}
-    </div>
-  </div>
+  {% include "partials/checkboxes.njk" %}
   <div class="container">
     <div class="_100-width">
       <div role="list" class="_100-width">

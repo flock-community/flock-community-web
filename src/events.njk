@@ -1,0 +1,31 @@
+---
+layout: page.njk
+title: Events - FLOCK. Community Software Engineering
+description: "Brilliant software engineering consultants. An inspiring community of digital soulmates with a goal in common: building even better software together."
+pageTag: { label: Events, class: green }
+checks:
+  - { text: Blijf op de hoogte van de laatste ontwikkelingen, class: heading-12 }
+  - { text: Leer met elkaar en van elkaar, class: heading-13 }
+  - { text: Mooi netwerk van mensen met passie, class: heading-14 }
+---
+{%- from "components/event-card.njk" import eventCard -%}
+<section class="section padding-top-xl">
+  {%- set videoSrc = "https://www.dropbox.com/s/z3nhmwiawd05pth/flock-video-slomo-reverse-compressed.mp4?raw=1&autoplay=1" %}{% include "partials/hero-video.njk" %}
+  <div class="container flex-centered">
+    <h1 class="hero-title">kennis delen</h1>
+    <div class="intro-wrapper">
+      <p class="hero-paragraph wider animate-in">Bij Flock. delen wij graag onze kennis. Daarom organiseren wij regelmatig events waar gelijkgestemden samen komen om elkaar te inspireren, van elkaar te leren en gezamenlijk impact te maken. Wees welkom op een van onze:<br> <a href="/flock-community-days">Community Days </a><br><a href="/flock-hack-days">Flock. Days</a></p>
+    </div>
+  </div>
+  {% include "partials/checkboxes.njk" %}
+  <article class="container small margin">
+    <h2 class="text-centered animate-in">Aankomende events</h2>
+    <div class="_100-width">
+      <div role="list" class="_100-width">
+        {%- for item in collections.eventsOrdered %}
+        {{ eventCard(item) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </article>
+</section>
