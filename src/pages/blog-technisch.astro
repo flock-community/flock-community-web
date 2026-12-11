@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import BlogPage from '../views/BlogPage';
+import { getPeople, getPosts } from '../lib/content';
+import { DESCRIPTION_BLOG } from '../data/meta';
+---
+<Page title="Flock. | Blog" description={DESCRIPTION_BLOG} pageLoad="hero" pageTag={{ label: 'Blog', class: 'green' }}>
+  <BlogPage posts={await getPosts()} people={await getPeople()} category="technisch" />
+</Page>

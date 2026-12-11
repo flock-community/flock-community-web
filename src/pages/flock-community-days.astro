@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import CommunityDaysPage from '../views/CommunityDaysPage';
+import { getDaySlides, getEditions } from '../lib/content';
+import { DESCRIPTION_ENGINEERS, OG_COMMUNITY } from '../data/meta';
+---
+<Page
+  title="Flock. Community Days - Flock. Community Software Engineering"
+  description={DESCRIPTION_ENGINEERS}
+  og={OG_COMMUNITY}
+  pageTag={{ label: 'Flock. Community DAYS', class: 'green page' }}
+  pageWrapper
+>
+  <CommunityDaysPage slides={await getDaySlides('community-days')} editions={await getEditions('community-days')} />
+</Page>

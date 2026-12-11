@@ -2,28 +2,38 @@
   "name": "flock-community-web",
   "version": "1.0.0",
   "scripts": {
-    "build": "eleventy",
-    "build:production": "SITE_ENV=production eleventy",
-    "start": "eleventy --serve",
-    "dev": "eleventy --watch & node tests/support/static-server.mjs _site 8080",
+    "build": "astro build",
+    "build:production": "SITE_ENV=production astro build",
+    "start": "astro dev",
+    "dev": "astro dev",
     "test": "playwright test",
     "test:content": "playwright test content",
     "test:visual": "playwright test visual",
     "test:behaviour": "playwright test behaviour",
     "scrape": "node scripts/scrape.mjs scraped",
     "serve:baseline": "node tests/support/static-server.mjs scraped/pages 8081",
-    "serve:build": "node tests/support/static-server.mjs _site 8080"
+    "serve:build": "node tests/support/static-server.mjs _site 8080",
+    "check": "astro check"
   },
   "type": "module",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.10",
     "@playwright/test": "^1.66.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.0",
+    "markdown-it": "^15.0.3",
     "node-html-parser": "^9.0.17",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.34",
     "postcss-selector-parser": "^7.2.1",
-    "turndown": "^7.2.5"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3"
   },
   "private": true
 }

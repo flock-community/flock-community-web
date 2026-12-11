@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import CasesPage from '../views/CasesPage';
+import { getCases } from '../lib/content';
+import { DESCRIPTION_CONSULTANTS } from '../data/meta';
+---
+<Page
+  title="Cases - FLOCK. Community Software Engineering"
+  description={DESCRIPTION_CONSULTANTS}
+  pageLoad="hero"
+  pageTag={{ label: 'Cases', class: 'green' }}
+>
+  <CasesPage cases={await getCases()} />
+</Page>

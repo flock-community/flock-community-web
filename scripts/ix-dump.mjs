@@ -1,5 +1,5 @@
 // Dev helper: dump Webflow IX2 interaction data (events + action lists) from the original
-// into .cache/ix2.json - the reference for animations reimplemented in src/assets/js.
+// into .cache/ix2.json - the reference for animations reimplemented in src/scripts.
 
 import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';

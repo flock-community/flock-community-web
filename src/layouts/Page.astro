@@ -1,0 +1,27 @@
+---
+// Standard page: nav, optional page tag, content, footer.
+import Base, { type Props as BaseProps } from './Base.astro';
+import Nav from '../components/Nav';
+import Footer from '../components/Footer';
+import PageTag, { type PageTagProps } from '../components/PageTag';
+import { cleanPath } from '../lib/paths';
+
+export type Props = BaseProps & {
+  pageTag?: PageTagProps;
+  /** wrap the content in <div class="page-wrapper"> */
+  pageWrapper?: boolean;
+};
+
+const { pageTag, pageWrapper, ...base } = Astro.props;
+const path = cleanPath(Astro.url.pathname);
+const Wrapper = pageWrapper ? 'div' : Fragment;
+---
+<Base {...base}>
+  {pageTag?.beforeNav && <PageTag tag={pageTag} />}
+  <Nav path={path} />
+  <Wrapper class={pageWrapper ? 'page-wrapper' : undefined}>
+    {pageTag && !pageTag.beforeNav && <PageTag tag={pageTag} />}
+    <slot />
+  </Wrapper>
+  <Footer path={path} />
+</Base>

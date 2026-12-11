@@ -1,41 +1,62 @@
 # flock.community
 
 Source of [www.flock.community](https://www.flock.community): a static site built with
-[Eleventy](https://www.11ty.dev/) (Nunjucks + Markdown), plain CSS and vanilla JS, hosted on
-GitHub Pages.
+[Astro](https://astro.build/) and React components (TypeScript), Markdown content collections,
+plain CSS and vanilla JS, hosted on GitHub Pages.
+
+React is only used to render HTML at build time: no React code is shipped to the browser.
+Interactivity (menu, carousels, pop-ups, …) is plain JS in `src/scripts`.
 
 ## Getting started
 
 ```sh
 npm install
-npm run dev     # rebuilds on change, serves _site on http://localhost:8080
-npm run build   # one-off build into _site (a preview build, see Deployment)
+npm run dev      # dev server on http://localhost:4321
+npm run build    # one-off build into _site (a preview build, see Deployment)
 npm run build:production
+npm run check    # type-check (.astro, .ts, .tsx)
 ```
 
 ## Where things live
 
 | What | Where |
 | --- | --- |
-| Pages | `src/*.njk`, `src/*.md` (blog overview pages) |
-| Case pages | `src/cases/*.md` (one Markdown file per case, layout `case.njk`) |
-| List items (people, posts, videos, events, speakers, …) | `src/_collections/<name>/*.md`, Markdown front matter (no pages of their own) |
-| Lookup tables | `src/_data/*.json` (navigation, technologies, image widths, …) |
-| Layouts / partials / components (macros) | `src/_includes/layouts`, `partials`, `components` |
-| CSS | `src/_includes/css/*.css`, bundled into `/assets/css/site.css` by `src/assets/css/site.11ty.js` |
-| JS | `src/assets/js/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
-| Images, fonts | `src/assets/images`, `src/assets/fonts` |
-| Files copied to the site root as-is | `src/static` |
+| Routes (meta tags, data loading) | `src/pages/*.astro`, `src/pages/cases/[id].astro` |
+| Page markup | `src/views/*Page.tsx` (one React component per page) |
+| Shared components (cards, nav, footer, …) | `src/components/*.tsx` |
+| Layouts (`<head>`, nav, footer) | `src/layouts/Base.astro`, `src/layouts/Page.astro` |
+| Content (cases, people, posts, videos, events, speakers, …) | `src/content/<collection>/*.md`, schemas in `src/content.config.ts` |
+| Content queries (sorted lists, lookups by id) | `src/lib/content.ts` |
+| Lookup tables | `src/data/*.json` (navigation, technologies, image widths, …), shared meta texts in `src/data/meta.ts` |
+| CSS | `src/styles/*.css`, bundled into `/assets/css/site.css` (`src/lib/css-bundle.ts`) |
+| JS | `src/scripts/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
+| Images, fonts | `public/assets/images`, `public/assets/fonts` |
+| robots.txt, sitemap.xml, CNAME | `src/pages/robots.txt.ts`, `src/pages/[file].ts` |
 
 ### Content
 
-- **Add a blog post, video, event, …**: copy an existing file in `src/_collections/<name>/` and edit
-  the front matter. Lists are sorted by `date` (posts, videos) or `order` (events, cases, people).
-- **Add a case**: add `src/cases/<slug>.md`. The body is the case story in Markdown. Set `order` to
-  position it on /cases.
-- **Images**: put them in `src/assets/images`. Responsive variants (`name-p-500.jpg`, …) are picked
-  up automatically by the `{% image %}` shortcode when their width is listed in
-  `src/_data/imageWidths.json`.
+- **Add a blog post, video, event, …**: copy an existing file in `src/content/<collection>/` and
+  edit the front matter. The schema in `src/content.config.ts` lists the fields; the build fails
+  on a missing or misspelled field. Lists are sorted by `date` (posts, videos) or `order`
+  (events, cases, people, …).
+- **Add a case**: add `src/content/cases/<id>.md`; it is published at `/cases/<id>`. The body is
+  the case story in Markdown. Set `order` to position it on /cases.
+- **Refer to an entry** (featured cases, authors, team lists): use its id, the file name without
+  `.md`.
+- **Images**: put them in `public/assets/images`. `<Img sizes="…">` adds a `srcset` with the
+  responsive variants (`name-p-500.jpg`, …) when the original's width is listed in
+  `src/data/imageWidths.json`.
+
+### Components
+
+- Write components as React function components (`.tsx`) with `className`. They are rendered to
+  static HTML; hooks and event handlers don't run in the browser.
+- Use `<Img>` for content images, `<Button>` for the standard button link, `<Icon>` for the inline
+  SVG icons in `src/icons`.
+- Markdown bodies are rendered with `renderMarkdown()` (`src/lib/markdown.ts`) in the `.astro`
+  route and passed to components as an HTML string.
+- React adds a `<link rel="preload">` for every image without `loading="lazy"`. The few eager
+  images (the logo, the 404 image) are written as HTML strings to avoid that.
 
 ### CSS
 
@@ -95,8 +116,9 @@ is created by the first workflow run.
 | robots | `noindex` on every page, `robots.txt` disallows all | indexable, `robots.txt` points to the sitemap |
 | `sitemap.xml`, `CNAME` | not written | written |
 
-`PATH_PREFIX=/some/folder/` builds the site for a sub folder. Root-relative URLs in the HTML get the
-prefix (Eleventy's HTML `<base>` plugin), and the CSS uses relative URLs.
+`PATH_PREFIX=/some/folder/` builds the site for a sub folder. After the build, root-relative URLs in
+the HTML get the prefix (`src/integrations/path-prefix.ts`), and the CSS uses relative URLs. Pages
+and components just write root-relative URLs (`/contact`, `/assets/…`).
 
 ### Production (later)
 
@@ -105,8 +127,8 @@ When production moves here: build `main` with `SITE_ENV=production` (no prefix) 
 the custom domain in Settings → Pages, and point DNS at GitHub Pages. Pages are written as
 `name.html`, which GitHub Pages serves on the clean URLs (`/contact`).
 
-## Migration scripts
+## History
 
-`scripts/migrate/` holds the one-off scripts that turned the scraped Webflow HTML into collections
-and page templates. They are kept for reference. Don't re-run them on edited content: they
-overwrite files.
+The site was first rebuilt with Eleventy and Nunjucks (branch `eleventy-rewrite`). That branch
+also holds the one-off scripts (`scripts/migrate/`) that turned the scraped Webflow HTML into the
+content collections.

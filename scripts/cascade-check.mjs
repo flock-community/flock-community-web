@@ -16,7 +16,7 @@ const ORIGINAL_CSS = readFileSync('scraped/assets/cdn.prod.website-files.com/60e
 const FRAMEWORK = ORIGINAL_CSS.split('\n').slice(0, 2093).join('\n');
 const OURS = readFileSync('_site/assets/css/site.css', 'utf8');
 // With JS disabled the original's WebFont loader doesn't run: give both variants our fonts.
-const FONTS = readFileSync('src/_includes/css/fonts.css', 'utf8');
+const FONTS = readFileSync('src/styles/fonts.css', 'utf8');
 // Intentional differences (state handled by our JS instead of Webflow's inline styles, etc.)
 const IGNORE = [
   /^div\.navbar \| display: block → flow-root/,

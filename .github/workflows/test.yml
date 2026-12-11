@@ -3,7 +3,7 @@ name: Parity tests
 on:
   pull_request:
   push:
-    branches: [main, eleventy-rewrite]
+    branches: [main, eleventy-rewrite, astro-rewrite]
   workflow_dispatch:
 
 jobs:

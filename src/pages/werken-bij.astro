@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import WerkenBijPage from '../views/WerkenBijPage';
+import { byIds, getCases, getGallery, getPeople, getTeam } from '../lib/content';
+import { DESCRIPTION_CONSULTANTS } from '../data/meta';
+
+/** team faces shown on small screens (ids in src/content/people) */
+const MOBILE_TEAM = ['sjors-engels', 'jerre-van-veluw', 'cees-jansen', 'tobias-kuppens-groot', 'tom-westerhuis', 'yvonne-haagsma', 'goffert-van-gool', 'angelo-groot'];
+/** ids in src/content/cases */
+const FEATURED_CASES = ['aigentic-your-tireless-ai-employee', 'wirespec', 'bol-com-from-monolith-to-microservice'];
+---
+<Page
+  title="Werken bij - FLOCK. Community Software Engineering"
+  description={DESCRIPTION_CONSULTANTS}
+  pageLoad="hero"
+  pageTag={{ label: 'Werken bij', class: 'green', nested: true }}
+>
+  <WerkenBijPage
+    team={await getTeam()}
+    mobileTeam={byIds(await getPeople(), MOBILE_TEAM)}
+    gallery={await getGallery()}
+    featuredCases={byIds(await getCases(), FEATURED_CASES)}
+  />
+</Page>

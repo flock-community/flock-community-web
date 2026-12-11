@@ -4,5 +4,5 @@ import { execSync } from 'node:child_process';
 
 export default function globalSetup() {
   if (process.env.SKIP_BUILD) return;
-  execSync('npx @11ty/eleventy --quiet', { stdio: 'inherit', env: { ...process.env, SITE_ENV: 'production' } });
+  execSync('npx astro build --silent', { stdio: 'inherit', env: { ...process.env, SITE_ENV: 'production' } });
 }

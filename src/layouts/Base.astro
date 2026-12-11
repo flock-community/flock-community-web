@@ -1,0 +1,81 @@
+---
+// HTML document: <head> meta tags, analytics, stylesheet and the site script.
+import site from '../data/site.json';
+import defaultOg from '../data/og.json';
+import { production } from '../lib/env';
+import { cleanPath } from '../lib/paths';
+
+export type Og = {
+  title?: string;
+  description?: string;
+  /** site path of the share image; '' renders an empty og:image, false leaves it out */
+  image?: string | false;
+};
+
+export type Props = {
+  title: string;
+  /** <title> when it differs from `title` */
+  metaTitle?: string;
+  description?: string;
+  og?: Og;
+  /** leave out og:type and twitter:card (404 page) */
+  minimalMeta?: boolean;
+  canonical?: boolean;
+  /** class on <body>; false for none */
+  bodyClass?: string | false;
+  /** page-load animation (src/styles/motion.css) */
+  pageLoad?: 'hero' | 'home';
+};
+
+const { title, metaTitle, description, og = {}, minimalMeta = false, canonical = true, bodyClass = 'dark-bg', pageLoad } = Astro.props;
+const ogTitle = og.title ?? title;
+const ogDescription = og.description ?? description;
+const ogImage = og.image === undefined ? defaultOg.image : og.image;
+const ogImageUrl = ogImage ? site.url + ogImage : '';
+---
+<!DOCTYPE html>
+<html lang={site.lang} data-page-load={pageLoad}>
+<head>
+  <meta charset="utf-8">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  {!production && <meta name="robots" content="noindex, nofollow">}
+  <title>{metaTitle || title}</title>
+  {description && <meta name="description" content={description}>}
+  <meta property="og:title" content={ogTitle}>
+  <meta name="twitter:title" content={ogTitle}>
+  {ogDescription && <meta property="og:description" content={ogDescription}>}
+  {ogDescription && <meta name="twitter:description" content={ogDescription}>}
+  {ogImage !== false && <meta property="og:image" content={ogImageUrl}>}
+  {ogImage !== false && <meta name="twitter:image" content={ogImageUrl}>}
+  {!minimalMeta && <meta property="og:type" content="website">}
+  {!minimalMeta && <meta name="twitter:card" content="summary_large_image">}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  {canonical && <link rel="canonical" href={site.url + cleanPath(Astro.url.pathname)}>}
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="shortcut icon" href={site.favicon} type="image/x-icon">
+  <link rel="apple-touch-icon" href={site.touchIcon}>
+  <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}></script>
+  <script is:inline set:html={`
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '${site.googleAnalyticsId}', { anonymize_ip: false });
+  `}></script>
+</head>
+<body class={bodyClass || undefined}>
+  <slot />
+  <script is:inline set:html={`
+    window.Userback = window.Userback || {};
+    Userback.access_token = '${site.userbackToken}';
+    (function (d) {
+      var s = d.createElement('script'); s.async = true;
+      s.src = 'https://static.userback.io/widget/v1.js';
+      (d.head || d.body).appendChild(s);
+    })(document);
+  `}></script>
+  <script>
+    import '../scripts/main.js';
+  </script>
+</body>
+</html>

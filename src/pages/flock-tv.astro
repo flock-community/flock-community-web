@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import FlockTvPage from '../views/FlockTvPage';
+import { getVideos } from '../lib/content';
+import { DESCRIPTION_CONSULTANTS } from '../data/meta';
+---
+<Page
+  title="FLOCK. TV - Flock. Community Software Engineering"
+  description={DESCRIPTION_CONSULTANTS}
+  pageLoad="hero"
+  pageTag={{ label: 'Flock TV', class: 'green page' }}
+>
+  <FlockTvPage videos={await getVideos()} />
+</Page>

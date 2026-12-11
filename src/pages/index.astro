@@ -1,0 +1,57 @@
+---
+import Page from '../layouts/Page.astro';
+import HomePage from '../views/HomePage';
+import type { FeaturedEvent } from '../components/HomeCards';
+import { byIds, getCases, getOrganisations, getPeople, getPosts, getTeam, getVideos } from '../lib/content';
+import { DESCRIPTION_CONSULTANTS } from '../data/meta';
+
+const people = await getPeople();
+
+/** team faces shown on small screens (ids in src/content/people) */
+const MOBILE_TEAM = ['vincent-de-bruijn', 'angelo-groot', 'kasper-peulen', 'tom-westerhuis', 'goffert-van-gool', 'florian-putker', 'julius-van-dis', 'sjors-engels'];
+/** id in src/content/videos */
+const FEATURED_VIDEO = '2022-10-18-how-why-we-started-a-new-company';
+/** id in src/content/cases */
+const FEATURED_CASE = 'server-components-integration-at-bol';
+
+const QUOTE = {
+  text: '“Pleasure in the job puts perfection in the work.” ',
+  source: 'Aristotle, father of Western philosophy',
+  author: byIds(people, ['vincent-de-bruijn'])[0],
+  role: 'Software engineer bij Flock.',
+};
+
+const EVENT: FeaturedEvent = {
+  title: 'Hackweek Edition 10 YEARS',
+  image: '/assets/images/6aaa4d19b68e3f232997e825_david-tip-KeTZcPnlIjE-unsplash.jpg',
+  host: '/assets/images/6718a387c8f2be256c125a55_FLOCK_Bird_icon_10x10cm.png',
+  text: 'Van 21 t/m 26 september trekken alle Flock.ers een week lang samen op om te hacken op een (nog) geheime locatie. Extra bijzonder: dit jaar is het een jubileumeditie, want we doen het voor de 10e keer! Photo credits: David Tip on Unsplash',
+  link: 'https://www.linkedin.com/posts/flockcommunity_flock-bestaat-dit-jaar-10-jaar-daarom-hielden-activity-7513538919259488256-BWec?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAojLQB6JrqSFwc6kCMduK1ku0AMoCIFrc',
+  platforms: ['linkedin'],
+};
+---
+<Page
+  title="Home - FLOCK. Community Software Engineering"
+  description={DESCRIPTION_CONSULTANTS}
+  og={{ title: 'FLOCK. Community Software Consulting', image: '/assets/images/63dbd1aadb6f388e5b3267ce_flock-samengestelde-groepsfoto-4mb.png' }}
+  pageLoad="home"
+  pageTag={{
+    beforeNav: true,
+    links: [
+      { label: 'Community Days', url: '/flock-community-days', color: '#0ae6ab' },
+      { label: 'Over ons', url: '/over-ons', color: '#f0e043' },
+      { label: 'Flock. Days', url: '/flock-hack-days', color: '#23e5db' },
+    ],
+  }}
+>
+  <HomePage
+    team={await getTeam()}
+    mobileTeam={byIds(people, MOBILE_TEAM)}
+    clients={await getOrganisations('client')}
+    video={byIds(await getVideos(), [FEATURED_VIDEO])[0]}
+    quote={QUOTE}
+    event={EVENT}
+    featuredCase={byIds(await getCases(), [FEATURED_CASE])[0]}
+    latestPost={(await getPosts())[0]}
+  />
+</Page>

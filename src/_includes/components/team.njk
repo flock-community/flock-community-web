@@ -1,9 +1,0 @@
-{#- Team member face with name overlay (hover-face interaction). Usage: {{ teamMember(person) }} -#}
-{%- macro teamMember(person) -%}
-<div class="hero-team_member" data-hover-face>
-  {% image person.data.photo, person.data.name, "head-img", "100vw" %}
-  <div class="name-overlay">
-    <div class="name">{{ person.data.name }}</div>
-  </div>
-</div>
-{%- endmacro -%}

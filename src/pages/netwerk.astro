@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import NetwerkPage from '../views/NetwerkPage';
+import { byIds, getCases, getClientCases, getOrganisations, getSpeakers } from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+import { DESCRIPTION_ENGINEERS, OG_COMMUNITY } from '../data/meta';
+
+const cases = await getCases();
+const speakers = (await getSpeakers()).map((speaker) => ({ speaker, bio: renderMarkdown(speaker.body) }));
+const clientCases = (await getClientCases()).map((client) => ({
+  client,
+  caseItem: byIds(cases, [client.data.case])[0],
+  description: renderMarkdown(client.body),
+}));
+---
+<Page
+  title="Netwerk - Flock. Community Software Engineering"
+  description={DESCRIPTION_ENGINEERS}
+  og={OG_COMMUNITY}
+  pageTag={{ label: 'Flock. netwerk', class: 'green page', wrapperClass: 'partners' }}
+>
+  <NetwerkPage
+    speakers={speakers}
+    clientCases={clientCases}
+    clients={await getOrganisations('client')}
+    partners={await getOrganisations('partner')}
+  />
+</Page>

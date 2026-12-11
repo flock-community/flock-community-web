@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import ContactPage from '../views/ContactPage';
+import { DESCRIPTION_CONSULTANTS } from '../data/meta';
+---
+<Page
+  title="Contact - FLOCK. Community Software Engineering"
+  description={DESCRIPTION_CONSULTANTS}
+  pageLoad="hero"
+  pageTag={{ label: 'Contact', class: 'green page' }}
+>
+  <ContactPage />
+</Page>

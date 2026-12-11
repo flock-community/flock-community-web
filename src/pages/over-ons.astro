@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import OverOnsPage from '../views/OverOnsPage';
+import { getGallery } from '../lib/content';
+import { DESCRIPTION_CONSULTANTS } from '../data/meta';
+---
+<Page
+  title="Over Ons - FLOCK. Community Software Engineering"
+  description={DESCRIPTION_CONSULTANTS}
+  pageLoad="hero"
+  pageTag={{ label: 'Over ons', class: 'green page' }}
+>
+  <OverOnsPage gallery={await getGallery()} />
+</Page>
