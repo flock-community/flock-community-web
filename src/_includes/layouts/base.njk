@@ -14,7 +14,7 @@
   <meta property="og:description" content="{{ ogDescription }}">
   <meta name="twitter:description" content="{{ ogDescription }}">
   {%- endif %}
-  {%- if og and og.image is defined %}
+  {%- if og and og.image is defined and og.image !== false %}
   {%- set ogImage = (site.url + og.image) if og.image else '' %}
   <meta property="og:image" content="{{ ogImage }}">
   <meta name="twitter:image" content="{{ ogImage }}">

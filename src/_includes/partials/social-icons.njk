@@ -1,0 +1,3 @@
+<div class="social">
+  {%- for item in navigation.social %}<a href="{{ item.url }}" target="_blank" class="footer-icon_box" aria-label="{{ item.title }}"><div class="techno-icon">{% include "icons/" + item.icon + ".svg" %}</div></a>{% endfor -%}
+</div>
