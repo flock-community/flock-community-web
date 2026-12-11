@@ -78,6 +78,7 @@ writeFileSync('src/index.njk', `${pageFrontMatter('index', {
   link: "https://www.linkedin.com/posts/flockcommunity_flock-bestaat-dit-jaar-10-jaar-daarom-hielden-activity-7513538919259488256-BWec?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAojLQB6JrqSFwc6kCMduK1ku0AMoCIFrc"
   platforms: [linkedin]`,
   featuredCase: 'server-components-integration-at-bol',
+  pageLoad: 'home',
 })}
 {%- from "components/youtube.njk" import youtube -%}
 {%- from "components/home.njk" import featuredEventCard, featuredCaseCard, latestPostCard with context -%}

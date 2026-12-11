@@ -33,6 +33,7 @@ out = out.replace(/<img src="([^"]+)" loading="lazy" sizes="([^"]+)" srcset="[^"
 out = out.replace(/<img src="([^"]+)" loading="lazy" alt="([^"]*)" sizes="([^"]+)" srcset="[^"]*" class="([^"]+)">/g, (m, src, alt, sizes, cls) => `{% image "${decodeURI(src)}", "${alt}", "${cls}", "${sizes}" %}`);
 const yaml = values.map((v) => `  - title: ${v.title}\n    text: "${v.text.replace(/&#x27;/g, "'").replace(/"/g, '\\"')}"`).join('\n');
 writeFileSync('src/over-ons.njk', `---
+pageLoad: hero
 layout: page.njk
 title: Over Ons - FLOCK. Community Software Engineering
 description: "Flock.: a community of software engineering consultants helping clients with strategy, architecture, and execution. We listen, advise and implement. Our community offers jobs, events, workshops, and networking opportunities to help you grow your skills and build valuable connections. Join now and Fly High With The FLOCK."

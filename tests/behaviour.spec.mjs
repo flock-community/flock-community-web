@@ -3,6 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { BASELINE, CANDIDATE, VIEWPORTS } from './support/pages.mjs';
 import { preparePage } from './support/snapshot.mjs';
+import { routeOffline } from './support/routes.mjs';
 
 const SITES = { baseline: BASELINE, candidate: CANDIDATE };
 const only = process.env.SITE ? { [process.env.SITE]: SITES[process.env.SITE] } : SITES;
@@ -30,6 +31,42 @@ async function settledSlide(page, container, predicate) {
 
 for (const [site, base] of Object.entries(only)) {
   test.describe(`behaviour (${site})`, () => {
+    test('content below the fold is revealed when scrolled into view', async ({ page }) => {
+      await routeOffline(page);
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto(`${base}/contact`, { waitUntil: 'load' });
+      const footer = page.locator('.footer-column.animate-in').first();
+      await page.waitForTimeout(500);
+      expect(Number(await footer.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.1);
+      await footer.scrollIntoViewIfNeeded();
+      await expect.poll(() => footer.evaluate((el) => getComputedStyle(el).opacity), { timeout: 4000 }).toBe('1');
+    });
+
+    test('hero fades in on page load', async ({ page }) => {
+      await routeOffline(page);
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto(`${base}/contact`, { waitUntil: 'commit' });
+      const title = page.locator('.hero-title');
+      await title.waitFor({ state: 'attached' });
+      await page.waitForTimeout(300);
+      expect(Number(await title.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.9);
+      await expect.poll(() => title.evaluate((el) => getComputedStyle(el).opacity), { timeout: 5000 }).toBe('1');
+    });
+
+    test('footer marquee scrolls continuously', async ({ page }) => {
+      await preparePage(page, `${base}/contact`, VIEWPORTS.desktop);
+      const marquee = page.locator('.marque').first();
+      // (not scrollIntoViewIfNeeded: a moving element never becomes "stable")
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const x = () => marquee.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+      const a = await x();
+      await page.waitForTimeout(1000);
+      const b = await x();
+      // -150vw over 35s ≈ 61px/s at 1440px wide
+      expect(a - b).toBeGreaterThan(40);
+      expect(a - b).toBeLessThan(85);
+    });
+
     test('menu button opens and closes the navigation', async ({ page }) => {
       await preparePage(page, `${base}/`, VIEWPORTS.desktop);
       const link = page.locator('.nav-menu .nav-link', { hasText: 'Over ons' });

@@ -1,0 +1,86 @@
+/* Motion: re-creations of the Webflow interactions (IX2).
+   Animations only use backwards fill, so once finished every element is back on its own
+   styles (hover transforms etc. keep working). Everything is off for reduced motion. */
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(30px) scale(.8); }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(.9); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes grow-in {
+  from { transform: scale(.87); }
+}
+
+@keyframes rise-in {
+  from { transform: translateY(var(--rise-from, 60px)); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(var(--marquee-distance)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* "Animate In" / "Animate In 2": scroll into view (modules/reveal.js adds .is-in).
+     Hidden only when JS runs, so content never stays invisible without it. */
+  .js .animate-in:not(.is-in),
+  .js .animate:not(.is-in) {
+    opacity: 0;
+  }
+
+  .animate-in.is-in {
+    animation: reveal 1s var(--ease-out-cubic) .3s backwards;
+  }
+
+  .animate.is-in {
+    animation: reveal-scale 1s var(--ease-out-cubic) .3s backwards;
+  }
+
+  /* "hero_page-load" */
+  [data-page-load="hero"] .hero-title {
+    animation: fade-in 2s ease-out backwards, grow-in 2s ease-out backwards;
+  }
+
+  [data-page-load="hero"] .sub_wrapper {
+    animation: fade-in 2s ease-out .5s backwards;
+  }
+
+  /* "homepage_load" */
+  [data-page-load="home"] .header .hero-title {
+    --rise-from: 40px;
+    animation: fade-in 2s ease-out backwards, rise-in 3s ease-out backwards;
+  }
+
+  [data-page-load="home"] .header .team {
+    animation: fade-in 2s linear backwards, rise-in 3s ease-out backwards;
+  }
+
+  [data-page-load="home"] .header .hero-paragraph {
+    animation: fade-in 3s ease-out backwards, rise-in 3s ease-out backwards;
+  }
+
+  [data-page-load="home"] .header .button {
+    animation: fade-in 3s linear backwards, rise-in 3s ease-out backwards;
+  }
+
+  /* "Endless loop" marquees */
+  .marque {
+    --marquee-distance: -150vw;
+    animation: marquee 35s linear infinite;
+  }
+
+  .marque.clients {
+    --marquee-distance: -100vw;
+  }
+
+  .marque-mobile {
+    --marquee-distance: -150vw;
+    animation: marquee 10s linear infinite;
+  }
+}

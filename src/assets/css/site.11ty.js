@@ -12,7 +12,7 @@ const PARTIALS = [
   'fonts', 'tokens', 'reset', 'base', 'layout',
   'nav', 'footer', 'buttons', 'tags', 'hero', 'cards', 'carousel',
   'events', 'network', 'video', 'community-days', 'richtext', 'misc',
-  'utilities',
+  'motion', 'utilities',
 ];
 
 // desktop-first breakpoints, in cascade order; any other @media stays in the base tier
