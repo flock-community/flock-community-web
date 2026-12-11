@@ -3,7 +3,6 @@
 import Page from '../../layouts/Page.astro';
 import CasePage from '../../views/CasePage';
 import { getCases, type Case } from '../../lib/content';
-import { renderMarkdown } from '../../lib/markdown';
 
 export async function getStaticPaths() {
   const cases = await getCases();
@@ -22,5 +21,5 @@ const others = cases.filter((other) => other.id !== item.id).slice(0, 3);
   og={{ title: c.title.trim(), description, image: c.ogImage || '' }}
   pageTag={{ label: 'Case', class: 'page' }}
 >
-  <CasePage item={item} body={renderMarkdown(item.body)} others={others} />
+  <CasePage item={item} body={item.rendered?.html ?? ''} others={others} />
 </Page>

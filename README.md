@@ -53,8 +53,8 @@ npm run check    # type-check (.astro, .ts, .tsx)
   static HTML; hooks and event handlers don't run in the browser.
 - Use `<Img>` for content images, `<Button>` for the standard button link, `<Icon>` for the inline
   SVG icons in `src/icons`.
-- Markdown bodies are rendered with `renderMarkdown()` (`src/lib/markdown.ts`) in the `.astro`
-  route and passed to components as an HTML string.
+- Markdown bodies are rendered by Astro (`entry.rendered.html`, smart quotes off in
+  `astro.config.mjs`) and passed to components as an HTML string.
 - React adds a `<link rel="preload">` for every image without `loading="lazy"`. The few eager
   images (the logo, the 404 image) are written as HTML strings to avoid that.
 
