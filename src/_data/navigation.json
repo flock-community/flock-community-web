@@ -1,0 +1,29 @@
+{
+  "main": [
+    { "title": "Home", "url": "/", "class": "_1" },
+    { "title": "Over ons", "url": "/over-ons", "class": "_2" },
+    { "title": "Cases", "url": "/cases", "class": "_3" },
+    { "title": "Events", "url": "/events", "class": "_4" },
+    { "title": "Netwerk", "url": "/netwerk", "class": "_4" },
+    { "title": "Blog", "url": "/blog", "class": "_5" },
+    { "title": "Flock.tv", "url": "/flock-tv", "class": "_5" },
+    { "title": "Werken bij", "url": "/werken-bij", "class": "_6" },
+    { "title": "Contact", "url": "/contact", "class": "_7" }
+  ],
+  "footer": [
+    { "title": "Home", "url": "/" },
+    { "title": "Over ons", "url": "/over-ons" },
+    { "title": "Cases", "url": "/cases" },
+    { "title": "Events", "url": "/events" },
+    { "title": "Blog", "url": "/blog" },
+    { "title": "Flock.tv", "url": "/flock-tv" },
+    { "title": "Werken bij", "url": "/werken-bij" },
+    { "title": "Contact", "url": "/contact" }
+  ],
+  "social": [
+    { "title": "LinkedIn", "url": "https://nl.linkedin.com/company/flockcommunity", "icon": "linkedin" },
+    { "title": "GitHub", "url": "https://github.com/flock-community/", "icon": "github" },
+    { "title": "Instagram", "url": "https://www.instagram.com/flockcommunity/", "icon": "instagram" },
+    { "title": "Medium", "url": "https://medium.com/flock-community", "icon": "medium" }
+  ]
+}

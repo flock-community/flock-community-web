@@ -1,0 +1,250 @@
+/* events */
+
+.event-logo {
+  max-width: 100px;
+  height: 37px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+}
+
+.event-homepage {
+  background-color: #1f2828;
+  background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
+  background-position: 0 0;
+  background-size: cover;
+  border: 1px solid #373737;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  width: 768px;
+  height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 38px 54px 0;
+  display: flex;
+}
+
+.checkbox {
+  align-items: flex-start;
+  display: flex;
+}
+
+.checkbox.animate-in {
+  margin-left: 8px;
+  margin-right: 8px;
+}
+
+.checkmark {
+  margin-top: 13px;
+  margin-right: 12px;
+  padding-right: 0;
+}
+
+.checkbox-wrapper {
+  align-items: center;
+  margin-top: 27px;
+  margin-bottom: 125px;
+  padding-top: 59px;
+  display: flex;
+}
+
+.filter {
+  border: 1px solid var(--color-cyan);
+  color: var(--color-cyan);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 5px 45px 7px 46px;
+  font-size: 15px;
+  text-decoration: none;
+  transform: skew(-9deg);
+}
+
+.filter[aria-current="page"] {
+  background-color: var(--color-cyan);
+  color: #000;
+}
+
+.tabs {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 20px;
+  display: flex;
+}
+
+.filter-text {
+  color: var(--color-text);
+  text-transform: uppercase;
+  justify-content: center;
+  font-size: 15px;
+  font-style: italic;
+  display: flex;
+  position: relative;
+  top: 26px;
+  left: -225px;
+}
+
+.filter-text.animate-in {
+  top: 0;
+  left: 0;
+}
+
+.event-item {
+  margin-bottom: 40px;
+}
+
+.checkbox-text {
+  text-align: left;
+}
+
+.event-homepage-2 {
+  background-color: #1f2828;
+  background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
+  background-position: 0 0;
+  background-size: cover;
+  border: 1px solid #373737;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 38px 54px 0;
+  display: flex;
+}
+
+.event-homepage-3 {
+  background-color: #1f2828;
+  background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
+  background-position: 0 0;
+  background-size: cover;
+  border: 1px solid #373737;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 38px 54px 100px;
+  display: flex;
+}
+
+.hosted-by_img {
+  width: 38px;
+  height: 38px;
+}
+
+.hosted-by-txt {
+  margin-bottom: 0;
+}
+
+.event-half {
+  width: 50%;
+  position: relative;
+}
+
+@media screen and (max-width: 991px) {
+  .event-homepage {
+      width: 700px;
+    }
+
+  .checkbox {
+      padding-right: 25px;
+    }
+
+  .checkbox.animate-in {
+      padding-right: 5px;
+    }
+
+  .checkbox-wrapper {
+      margin-top: 0;
+      margin-bottom: 80px;
+      padding-top: 0;
+    }
+}
+
+@media screen and (max-width: 767px) {
+  .event-homepage {
+      width: 500px;
+      padding: 24px 24px 0;
+    }
+
+  .checkbox.animate-in {
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+  .checkmark {
+      margin-top: 0;
+    }
+
+  .checkbox-wrapper {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+
+  .event-homepage-2 {
+      padding-top: 24px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+  .event-homepage-3 {
+      height: auto;
+      padding: 24px 24px 50px;
+    }
+
+  .hosted-by_img {
+      width: 28px;
+      height: 28px;
+    }
+}
+
+@media screen and (max-width: 479px) {
+  .event-homepage {
+      width: 100%;
+      height: auto;
+      padding: 16px 24px 24px;
+    }
+
+  .checkbox.animate-in {
+      align-items: center;
+    }
+
+  .checkmark {
+      width: 24px;
+      height: 24px;
+      margin-top: 0;
+    }
+
+  .checkbox-wrapper {
+      margin-bottom: 50px;
+    }
+
+  .filter-text {
+      margin-bottom: 12px;
+      position: static;
+    }
+
+  .checkbox-text {
+      text-align: left;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 15px;
+      display: block;
+    }
+
+  .event-homepage-2 {
+      grid-column-gap: 10px;
+      grid-row-gap: 10px;
+      height: auto;
+      padding: 16px 24px 24px;
+    }
+
+  .event-homepage-3 {
+      padding: 16px 24px 40px;
+    }
+}

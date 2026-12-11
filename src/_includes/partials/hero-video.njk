@@ -1,0 +1,7 @@
+{#- Looping background video. Params: videoClass (extra classes), videoSrc -#}
+<div class="header-hero-bg-video{% if videoClass %} {{ videoClass }}{% endif %}">
+  <video autoplay loop muted playsinline>
+    <source src="{{ videoSrc or 'https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1' }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>

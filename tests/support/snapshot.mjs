@@ -1,7 +1,7 @@
 import { routeOffline } from './routes.mjs';
 
 /** Elements that move continuously or are external embeds: masked in screenshots. */
-export const MASK_SELECTORS = ['.marque', 'video', 'iframe'];
+export const MASK_SELECTORS = ['.marque', '.marque-mobile', 'video', 'iframe'];
 
 /**
  * Load a page offline, trigger all scroll-into-view interactions and lazy images,
@@ -41,8 +41,9 @@ export async function preparePage(page, url, viewport) {
  */
 export async function contentSnapshot(page) {
   return page.evaluate(() => {
-    // Carousel clones (Swiper loop mode) are an implementation detail, not content.
-    const CLONES = '.swiper-slide-duplicate, .slick-cloned, [data-clone]';
+    // Not content: carousel clones (Swiper loop mode) and Webflow CMS elements that are
+    // permanently hidden (false conditional visibility / empty bound field).
+    const CLONES = '.swiper-slide-duplicate, .slick-cloned, [data-clone], .w-condition-invisible, .w-dyn-bind-empty';
     const visible = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.closest(CLONES));
     const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
     const SITE_HOSTS = new Set([location.host, 'www.flock.community', 'flock.community']);

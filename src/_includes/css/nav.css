@@ -1,0 +1,254 @@
+/* nav: fixed top bar with logo + menu button; the menu slides in from the right */
+
+.navbar {
+  z-index: 1000;
+  display: flow-root;
+  position: relative;
+  background-color: #0000;
+  padding: 32px 32px 10px;
+}
+
+.navbar_wrapper {
+  z-index: 20000;
+  width: 100%;
+  position: fixed;
+  inset: 0% 0% auto;
+}
+
+.logo {
+  float: left;
+  position: relative;
+  color: #333;
+  text-decoration: none;
+  width: 170px;
+  margin-top: 10px;
+  transition: transform .2s;
+}
+
+.logo:hover {
+  transform: scale(.98);
+}
+
+.logo[aria-current="page"] {
+  margin-top: 0;
+}
+
+.logo_img {
+  width: 100%;
+}
+
+.menu-button {
+  float: right;
+  display: block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s ease-out;
+  z-index: 1000;
+  background-color: var(--color-cyan);
+  border-radius: 999px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+}
+
+.menu_balk {
+  width: 32px;
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+
+.menu-button_content {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+
+.nav-link {
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+  text-align: left;
+  text-decoration: none;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+  color: #0db3aa;
+  text-transform: uppercase;
+  width: 100%;
+  font-family: Technasans, sans-serif;
+  font-size: 60px;
+  line-height: 40px;
+  transition: color .2s;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--color-black);
+}
+
+.nav-menu {
+  display: none;
+  float: right;
+  position: relative;
+  background-color: #0000;
+  width: 100vw;
+  height: 100vh;
+  inset: 0%;
+}
+
+.nav-items-section {
+  background-color: var(--color-cyan);
+  background-image: url("/assets/images/60e2bb2a0bb6ad3a9295aff1_Pattern.svg");
+  background-position: 0 0;
+  background-size: contain;
+  width: 40%;
+  height: 100%;
+  padding-top: 8vh;
+  padding-left: 5vw;
+  padding-right: 5vw;
+  position: absolute;
+  inset: 0% 0% 0% auto;
+}
+
+.menu_kruis {
+  width: 24px;
+  position: absolute;
+  opacity: 0;
+  transform: rotate(-45deg);
+  transition: opacity .5s, transform .5s;
+}
+
+.menu-button_balken-wrapper {
+  flex-direction: column;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.nav-transparant {
+  background-color: #0d0e0dcc;
+  width: 60%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .3s cubic-bezier(.215, .61, .355, 1);
+}
+
+.menu_balk {
+  transition: opacity .5s;
+}
+
+/* open state (set by nav.js): .is-open = menu rendered, .is-visible = opened */
+.navbar.is-open .nav-menu {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  transform: translateX(100%);
+  transition: transform .4s ease;
+}
+
+.navbar.is-open.is-visible .nav-menu {
+  transform: translateX(0);
+}
+
+.navbar.is-open.is-visible .nav-transparant {
+  opacity: 1;
+  transition-duration: .6s;
+}
+
+.navbar.is-visible .menu-button {
+  background-color: var(--color-black);
+}
+
+.navbar.is-visible .menu_balk {
+  opacity: 0;
+  transition-duration: .3s;
+}
+
+.navbar.is-visible .menu-button_balken-wrapper {
+  transform: rotate(45deg);
+  transition-timing-function: ease-out;
+}
+
+.navbar.is-visible .menu_kruis {
+  opacity: 1;
+  transform: rotate(0);
+  transition: opacity .3s ease-out, transform .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@media screen and (max-width: 991px) {
+  .navbar_wrapper {
+      background-image: linear-gradient(#000, #0000 90% 100%, #0000);
+    }
+
+  .logo {
+      width: 130px;
+    }
+
+  .nav-items-section {
+      width: 70%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+  .nav-link {
+      font-size: 40px;
+      line-height: 20px;
+    }
+
+  .nav-items-section {
+      width: 100%;
+    }
+
+  .nav-transparant {
+      display: none;
+    }
+}
+
+@media screen and (max-width: 479px) {
+  .navbar {
+      padding-top: 8px;
+      padding-left: 15px;
+      padding-right: 14px;
+    }
+
+  .logo_img {
+      margin-top: 6px;
+    }
+
+  .menu-button {
+      width: 40px;
+      height: 40px;
+    }
+
+  .menu_balk {
+      width: 28px;
+      margin-top: 2px;
+      margin-bottom: 2px;
+    }
+
+  .nav-link {
+      font-size: 35px;
+      line-height: 15px;
+    }
+
+  .nav-items-section {
+      width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+  .menu-button_balken-wrapper {
+      width: 22px;
+    }
+}

@@ -7,6 +7,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 6,
   timeout: 90_000,
   reporter: [['list'], ['html', { open: 'never' }]],
+  globalSetup: './tests/support/global-setup.mjs',
   use: {
     browserName: 'chromium',
     deviceScaleFactor: 1,
@@ -18,10 +19,9 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: 'npm run build && node tests/support/static-server.mjs _site 8080',
+      command: 'node tests/support/static-server.mjs _site 8080',
       port: 8080,
-      reuseExistingServer: false,
-      timeout: 120_000,
+      reuseExistingServer: !process.env.CI,
     },
   ],
 });

@@ -1,0 +1,143 @@
+/* utilities: helper classes (spacing, alignment, visibility).
+   Loaded right after base so component rules can override them, as in the original. */
+
+.text-centered {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.text-centered.margin-bottom {
+  margin-bottom: 42px;
+}
+
+.text-centered.larger {
+  text-align: left;
+}
+
+.text-centered.larger-center {
+  text-align: center;
+}
+
+.margin-bottom_m {
+  margin-bottom: 25px;
+}
+
+.rotated {
+  padding-top: 25px;
+  padding-bottom: 25px;
+  overflow: hidden;
+  transform: scale(1.05)rotate(4.7deg);
+}
+
+.no-margins {
+  margin-top: -23px;
+  margin-bottom: 0;
+}
+
+.margin-bottom-xs {
+  margin-bottom: 5px;
+}
+
+.hide {
+  display: none;
+}
+
+.justify-center {
+  justify-content: center;
+  width: 100%;
+  display: flex;
+}
+
+.dont-delete {
+  display: none;
+}
+
+.no-events {
+  background-color: var(--color-cyan);
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 28px;
+  font-family: Roboto, sans-serif;
+  display: flex;
+}
+
+.y-small {
+  width: 23px;
+  margin-left: 40px;
+  position: relative;
+  bottom: -2px;
+}
+
+.text-left {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.text-left.margin-bottom {
+  margin-bottom: 42px;
+}
+
+.text-left.margin-bottom.animate-in,
+.text-left.larger {
+  text-align: left;
+}
+
+.text-left.larger-center {
+  text-align: center;
+}
+
+.no-margin {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.text-style-left {
+  text-align: left;
+}
+
+.hide-empty-state {
+  display: none;
+}
+
+@media screen and (max-width: 991px) {
+
+}
+
+@media screen and (max-width: 767px) {
+
+}
+
+@media screen and (max-width: 479px) {
+  .text-centered.margin-bottom_m.animate-in.larger {
+      font-size: 16px;
+    }
+
+  .text-centered.margin-bottom.animate-in {
+      font-size: 35px;
+    }
+
+  .text-centered.animate-in {
+      line-height: 31px;
+    }
+
+  .justify-center {
+      text-align: left;
+      align-self: center;
+    }
+
+  .text-left.margin-bottom_m.animate-in.larger {
+      font-size: 16px;
+    }
+
+  .text-left.margin-bottom.animate-in {
+      font-size: 35px;
+    }
+
+  .text-left.animate-in {
+      font-size: 24px;
+      line-height: 31px;
+    }
+}

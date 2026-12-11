@@ -1,0 +1,16 @@
+/* tokens: design variables */
+
+:root {
+  --color-bg: #19201f;
+  --color-bg-dark: #191d1d;
+  --color-bg-deep: #182121;
+  --color-black: #0d0e0d;
+  --color-surface: #1f2828;
+  --color-grey-800: #2e2e2e;
+  --color-grey-700: #2e3232;
+  --color-grey-500: #555;
+  --color-text: #f1f1f1;
+  --color-cyan: #23e5db;
+  --color-green: #09f2b4;
+  --color-yellow: #f0e043;
+}
