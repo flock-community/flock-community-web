@@ -2,6 +2,7 @@
 title: "DHL – apps for internal use"
 order: 15
 intro: "Understanding that happy employees mean happy customers, DHL decided to replace their traditional onboarding and training system with a state-of-the-art mobile app. Flock. engineers were thrilled to take an active role in the project."
+color: "hsla(176.90721649484536, 78.86%, 51.76%, 1.00)"
 thumbnail: "/assets/images/612ce7f532861225395fd071_DHL mobile Website.png"
 background: "/assets/images/612ce7f532861225395fd071_DHL mobile Website.png"
 technologies:

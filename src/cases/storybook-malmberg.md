@@ -2,6 +2,7 @@
 title: "Storybook @ Malmberg"
 order: 9
 intro: "Most front-end developers will be familiar with Storybook, an awesome tool that lends itself perfectly for building robust UI-components in isolation. This is how and why we introduced it at Malmberg, an educational publisher."
+color: "hsla(176.90721649484536, 78.86%, 51.76%, 1.00)"
 thumbnail: "/assets/images/639af83c5112d3302563db4e_Storybook.png"
 background: "/assets/images/639af83c5112d3302563db4e_Storybook.png"
 technologies:

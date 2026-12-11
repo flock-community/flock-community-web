@@ -1,5 +1,5 @@
 ---
-title: "Bring the Elephant Home"
+title: "Bring the Elephant Home "
 order: 12
 intro: "For a Dutch NGO dreaming of a world in which people and elephants can live in harmony we built an open-source fundraising tool complete with statistics and Mailchimp modules."
 thumbnail: "/assets/images/614098706efc027654cdc27c_Bring the elephants home really final.png"
@@ -8,6 +8,7 @@ technologies:
   - "kotlin"
   - "react"
 video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+metaTitle: "Bring the Elephant Home"
 ogImage: "/assets/images/614098706efc027654cdc27c_Bring the elephants home really final.png"
 ---
 

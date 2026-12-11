@@ -21,7 +21,7 @@ const listed = overview.querySelectorAll('.case-item').map((item, order) => {
   return {
     slug: href.split('/').pop(),
     order: order + 1,
-    color: item.querySelector('.boxtag-long').getAttribute('style')?.match(/color:\s*(#\w+)/)?.[1],
+    color: item.querySelector('.boxtag-long').getAttribute('style')?.match(/color:\s*([^;]+)/)?.[1],
     summary: text(item.querySelector('p.larger')),
     thumbnail: imagePath(thumb.getAttribute('src')),
   };
@@ -32,7 +32,7 @@ for (const file of readdirSync('scraped/pages/cases')) {
   const page = load(`cases/${slug}`);
   const meta = (sel) => page.querySelector(sel)?.getAttribute('content');
   const info = listed.find((c) => c.slug === slug);
-  const title = text(page.querySelector('h1'));
+  const title = page.querySelector('h1').text.replace(/\s+/g, ' '); // CMS value, trailing spaces included
   const intro = text(page.querySelector('.hero-paragraph'));
   const bg = page.querySelector('.casepage_image-background');
   recordSrcset(bg);
@@ -50,7 +50,7 @@ for (const file of readdirSync('scraped/pages/cases')) {
   if (page.querySelector('title').text !== title) fm.metaTitle = page.querySelector('title').text;
   if (meta('meta[name="description"]') !== intro) fm.metaDescription = meta('meta[name="description"]');
   if (info.summary !== intro) fm.summary = info.summary;
-  for (const [k, v] of [['og:title', title], ['og:description', fm.metaDescription ?? intro]]) {
+  for (const [k, v] of [['og:title', title.trim()], ['og:description', fm.metaDescription ?? intro]]) {
     if (meta(`meta[property="${k}"]`) !== v) console.warn(`${slug}: ${k} differs:`, meta(`meta[property="${k}"]`));
   }
   if (meta('meta[property="og:image"]')) fm.ogImage = imagePath(meta('meta[property="og:image"]'));

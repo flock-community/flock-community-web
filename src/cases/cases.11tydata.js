@@ -8,6 +8,6 @@ export default {
     // front matter: title, intro and optional metaTitle / metaDescription / ogImage overrides
     heading: (data) => data.title,
     description: (data) => data.metaDescription || data.intro,
-    og: (data) => ({ title: data.title, description: data.metaDescription || data.intro, image: data.ogImage || '' }),
+    og: (data) => ({ title: data.title.trim(), description: data.metaDescription || data.intro, image: data.ogImage || '' }),
   },
 };
