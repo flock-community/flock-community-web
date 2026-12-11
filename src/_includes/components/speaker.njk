@@ -1,0 +1,41 @@
+{#- Speaker card with its pop-up (/netwerk). Usage: {{ speakerCard(speaker) }} -#}
+{%- macro speakerCard(speaker) -%}
+{%- set s = speaker.data -%}
+<div role="listitem" class="speaker-item">
+  <div class="slider-content swip-slid">
+    <div class="partners-box">
+      <div class="boxtag-long boxtag-slider">
+        <div class="flex-wrapper"><div>{{ s.company }}</div></div>
+      </div>
+      <div class="partners-pop-up_open" role="button" tabindex="0" aria-label="Meer over {{ s.name }}" aria-haspopup="dialog"><img src="/assets/images/668d3bf1a0eb9b71525ad0e9_plus.svg" loading="lazy" alt="" class="partners-pop-up_open-icon"></div>
+      <div class="partners-slide_pop-up" role="dialog" aria-modal="true" aria-label="{{ s.name }}">
+        <div class="partners-slide_pop-up-wrap">
+          <div class="partners-slide_pop-up-left">
+            {% image s.popupPhoto, "", "partners-slide_pop-up-left-img", "100vw" %}
+            <div class="partners-slide_pop-up-left-txt">
+              <h3 class="pop-up-heading">{{ s.name }}</h3>
+              <p>{{ s.role }}</p>
+              {{ speaker.content | safe }}
+            </div>
+            <div class="partners-pop-up_close hide-desktop" role="button" tabindex="0" aria-label="Sluiten"><img src="/assets/images/668d3bf1a0eb9b71525ad0e9_plus.svg" loading="lazy" alt="" class="partners-pop-up_open-icon"></div>
+          </div>
+          <div class="partners-slide_pop-up-right">
+            <div class="slide-popup-right-tag-self">Latest talk</div>
+            <h3 class="pop-up-heading _2">{{ s.talk }}</h3>
+            {%- if s.talkImage %}
+            {% image s.talkImage, "", "partners-slide_pop-up-right-img", "100vw" %}
+            {%- endif %}
+            <div class="box_tag-bottom popup-morebutton"><a href="{{ s.talkUrl }}" target="_blank" class="button no-margin"><div class="button-content"><div class="text-button">Bekijk talk</div><img src="/assets/images/62cfcd5261dae945f48c4aea_youtube-icon%201.svg" loading="lazy" alt="" class="m-small"><div class="arrow-small">{% include "icons/arrow-small.svg" %}</div></div></a></div>
+          </div>
+          <div class="partners-pop-up_close hide-tablet" role="button" tabindex="0" aria-label="Sluiten"><img src="/assets/images/668d3bf1a0eb9b71525ad0e9_plus.svg" loading="lazy" alt="" class="partners-pop-up_open-icon"></div>
+        </div>
+      </div>
+      <div class="speaker-pic">{% image s.photo, "", "image_cover", "(max-width: 479px) 58vw, (max-width: 767px) 57vw, (max-width: 991px) 36vw, 18vw" %}</div>
+      <div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.role }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endmacro -%}

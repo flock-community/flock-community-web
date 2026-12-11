@@ -98,8 +98,12 @@ for (const [site, base] of Object.entries(only)) {
       await item.locator('.partners-pop-up_open').click();
       await expect(popup).toBeVisible();
       await expect(popup.locator('.pop-up-heading').first()).toHaveText('Frank Kootte');
+      // the fixed nav fades out while the pop-up is open
+      const nav = page.locator('body > .navbar_wrapper');
+      await expect(nav).toHaveCSS('opacity', '0');
       await popup.locator('.partners-pop-up_close.hide-tablet').click();
       await expect(popup).toBeHidden();
+      await expect(nav).toHaveCSS('opacity', '1');
     });
 
     test('community days video opens in a lightbox', async ({ page }) => {

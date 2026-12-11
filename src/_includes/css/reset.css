@@ -26,8 +26,12 @@ audio, canvas, progress, video {
   display: inline-block;
 }
 
-[hidden], template {
+template {
   display: none;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 a {

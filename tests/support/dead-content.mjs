@@ -18,4 +18,8 @@ export const DEAD_CONTENT = {
     // video pop-up: its only trigger is the hidden .video-cta above
     'body > .pop-up',
   ],
+  '/netwerk': [
+    // Finsweet cmsload injects page 2's "Previous" link with display:none
+    '.w-pagination-previous',
+  ],
 };

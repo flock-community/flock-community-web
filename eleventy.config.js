@@ -16,6 +16,7 @@ export default function (eleventyConfig) {
   // "/contact.html" -> "/contact", "/index.html" -> "/"
   eleventyConfig.addFilter('cleanUrl', (url = '') => url.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/');
   eleventyConfig.addFilter('url_encode_path', encodePath);
+  eleventyConfig.addFilter('from', (list = [], n) => list.slice(n));
   eleventyConfig.addFilter('head', (list = [], n) => list.slice(0, n));
   eleventyConfig.addFilter('having', (list = [], key) => list.filter((item) => item.data[key] != null && item.data[key] !== false));
   eleventyConfig.addFilter('where', (list = [], key, value) => list.filter((item) => item.data[key] === value));

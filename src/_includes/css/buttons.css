@@ -1,3 +1,22 @@
+/* "Load more" (was Webflow's .w-pagination-wrapper / .w-pagination-next); site rules below override */
+.pagination {
+  flex-wrap: wrap;
+  justify-content: center;
+  display: flex;
+}
+
+.speakers-pagination {
+  color: #333;
+  background-color: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  margin-left: 10px;
+  margin-right: 10px;
+  padding: 9px 20px;
+  font-size: 14px;
+  display: block;
+}
+
 /* buttons */
 
 .button {

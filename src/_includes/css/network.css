@@ -104,6 +104,19 @@
   width: 14px;
 }
 
+.partners-slide_pop-up.is-open {
+  display: flex;
+}
+
+.navbar_wrapper {
+  transition: opacity .1s;
+}
+
+.has-popup .navbar_wrapper {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .partners-slide_pop-up {
   z-index: 20001;
   opacity: 1;
