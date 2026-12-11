@@ -60,6 +60,9 @@ PAGES_FILTER=netwerk npm test      # one page
 SITE=candidate npm run test:behaviour
 ```
 
+CI (`.github/workflows/test.yml`) runs the content and behaviour suites on every push and pull
+request. The visual suite is local only: it is slow, and screenshots on CI runners vary too much.
+
 `tests/support/dead-content.mjs` lists markup in the original that is never visible (dead
 Webflow leftovers). It is removed from the scrape before comparing.
 

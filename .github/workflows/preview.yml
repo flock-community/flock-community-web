@@ -54,7 +54,8 @@ jobs:
           git commit -q -m "Preview $SLUG at ${GITHUB_SHA::7}"
           git push -q origin gh-pages
       - name: Summary
-        run: echo "Preview: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/$REPO/preview/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Preview: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/$REPO/preview/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
 
   remove:
     if: github.event_name == 'delete' && github.event.ref_type == 'branch'
