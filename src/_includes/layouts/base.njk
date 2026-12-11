@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.add('js')</script>
+  {%- if not env.production %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
   <title>{{ metaTitle or title }}</title>
   {%- if description %}
   <meta name="description" content="{{ description }}">

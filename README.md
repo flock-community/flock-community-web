@@ -9,7 +9,8 @@ GitHub Pages.
 ```sh
 npm install
 npm run dev     # rebuilds on change, serves _site on http://localhost:8080
-npm run build   # one-off build into _site
+npm run build   # one-off build into _site (a preview build, see Deployment)
+npm run build:production
 ```
 
 ## Where things live
@@ -24,7 +25,7 @@ npm run build   # one-off build into _site
 | CSS | `src/_includes/css/*.css`, bundled into `/assets/css/site.css` by `src/assets/css/site.11ty.js` |
 | JS | `src/assets/js/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
 | Images, fonts | `src/assets/images`, `src/assets/fonts` |
-| Files copied to the site root (CNAME, robots.txt) | `src/static` |
+| Files copied to the site root as-is | `src/static` |
 
 ### Content
 
@@ -53,7 +54,7 @@ Playwright compares the built site (`_site`, port 8080) with the scrape (port 80
   against the original, so the test itself is checked.
 
 ```sh
-npm run build && npm test          # everything
+npm test                           # everything (builds the production site first)
 npm run test:visual                # one suite
 PAGES_FILTER=netwerk npm test      # one page
 SITE=candidate npm run test:behaviour
@@ -67,12 +68,39 @@ Once the site has diverged on purpose (new content), the parity tests no longer 
 
 ## Deployment
 
-Every push to `main` builds the site and deploys it to GitHub Pages
-(`.github/workflows/deploy.yml`). Pages are written as `name.html`; GitHub Pages serves them
-on the clean URLs (`/contact`). The custom domain comes from `src/static/CNAME`.
+### Branch previews (current)
 
-One-time setup in the GitHub repository: **Settings → Pages → Source: GitHub Actions**, set the
-custom domain, then point DNS at GitHub Pages (`www` CNAME to `<owner>.github.io`).
+Every push to any branch builds the site and publishes it to
+
+    https://<owner>.github.io/<repo>/preview/<branch>/
+
+(`.github/workflows/preview.yml`). The build is committed into `preview/<branch>/` on the
+`gh-pages` branch; deleting a branch removes its preview. `https://<owner>.github.io/<repo>/`
+lists the published previews.
+
+Previews are public but kept out of search engines: every page has
+`<meta name="robots" content="noindex, nofollow">`. (A `robots.txt` in a sub folder has no effect;
+crawlers only read it at the root of a host.)
+
+One-time setup: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**. The branch
+is created by the first workflow run.
+
+### Builds
+
+| | `npm run build` (default) | `npm run build:production` |
+| --- | --- | --- |
+| robots | `noindex` on every page, `robots.txt` disallows all | indexable, `robots.txt` points to the sitemap |
+| `sitemap.xml`, `CNAME` | not written | written |
+
+`PATH_PREFIX=/some/folder/` builds the site for a sub folder. Root-relative URLs in the HTML get the
+prefix (Eleventy's HTML `<base>` plugin), and the CSS uses relative URLs.
+
+### Production (later)
+
+When production moves here: build `main` with `SITE_ENV=production` (no prefix) into the root of
+`gh-pages`, leaving `preview/` alone. Add `Disallow: /preview/` to the production `robots.txt`, set
+the custom domain in Settings → Pages, and point DNS at GitHub Pages. Pages are written as
+`name.html`, which GitHub Pages serves on the clean URLs (`/contact`).
 
 ## Migration scripts
 

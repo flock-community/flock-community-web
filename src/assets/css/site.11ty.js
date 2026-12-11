@@ -34,8 +34,10 @@ export function render() {
     });
     tiers[0].push(`/* ${name} */\n${base.join('\n')}`);
   }
-  return [
+  const css = [
     tiers[0].join('\n\n'),
     ...TIERS.map((t, i) => `@media screen and ${t} {\n${tiers[i + 1].join('\n')}\n}`),
   ].join('\n\n') + '\n';
+  // relative to /assets/css/, so the bundle works under any path prefix
+  return css.replace(/url\((["']?)\/assets\//g, 'url($1../');
 }

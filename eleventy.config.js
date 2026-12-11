@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { HtmlBasePlugin } from '@11ty/eleventy';
 import { imageShortcode, encodePath } from './lib/images.js';
 
 const tech = JSON.parse(readFileSync('src/_data/tech.json', 'utf8'));
@@ -9,6 +10,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'assets/js' });
   eleventyConfig.addPassthroughCopy({ 'src/static': '/' });
   eleventyConfig.addWatchTarget('src/_includes/css/');
+
+  // Root-relative URLs in the HTML ("/contact", "/assets/…") get the path prefix, so the site
+  // also works from a sub folder (branch previews: PATH_PREFIX=/repo/preview/branch/).
+  eleventyConfig.addPlugin(HtmlBasePlugin);
 
   // GitHub Pages serves /foo from foo.html, so write pages as foo.html (not foo/index.html)
   eleventyConfig.addGlobalData('permalink', () => (data) => `${data.page.filePathStem}.html`);
@@ -48,5 +53,6 @@ export default function (eleventyConfig) {
     templateFormats: ['njk', 'md', '11ty.js'],
     markdownTemplateEngine: 'njk',
     htmlTemplateEngine: 'njk',
+    pathPrefix: process.env.PATH_PREFIX || '/',
   };
 }

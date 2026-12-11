@@ -3,15 +3,16 @@
   "version": "1.0.0",
   "scripts": {
     "build": "eleventy",
+    "build:production": "SITE_ENV=production eleventy",
     "start": "eleventy --serve",
+    "dev": "eleventy --watch & node tests/support/static-server.mjs _site 8080",
     "test": "playwright test",
     "test:content": "playwright test content",
     "test:visual": "playwright test visual",
     "test:behaviour": "playwright test behaviour",
     "scrape": "node scripts/scrape.mjs scraped",
     "serve:baseline": "node tests/support/static-server.mjs scraped/pages 8081",
-    "serve:build": "node tests/support/static-server.mjs _site 8080",
-    "dev": "eleventy --watch & node tests/support/static-server.mjs _site 8080"
+    "serve:build": "node tests/support/static-server.mjs _site 8080"
   },
   "type": "module",
   "devDependencies": {

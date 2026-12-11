@@ -1,0 +1,76 @@
+# Branch previews on GitHub Pages.
+#
+# Every branch is built and published to   https://<owner>.github.io/<repo>/preview/<branch>/
+# by committing the build into preview/<branch>/ on the gh-pages branch (other folders on
+# that branch are left alone). Deleting a branch removes its preview.
+# Preview builds are not production builds: every page has <meta name="robots" content="noindex">.
+#
+# Repository setup: Settings → Pages → Source: "Deploy from a branch", branch gh-pages, / (root).
+name: Branch preview
+
+on:
+  push:
+    branches-ignore: [gh-pages]
+  delete:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages # one writer at a time
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.ref_name }}
+      REPO: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: page dates come from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: |
+          slug=$(.github/scripts/slug.sh "$BRANCH")
+          echo "SLUG=$slug" >> "$GITHUB_ENV"
+          PATH_PREFIX="/$REPO/preview/$slug/" npm run build
+      - name: Publish to gh-pages
+        run: |
+          .github/scripts/checkout-gh-pages.sh pages
+          rm -rf "pages/preview/$SLUG"
+          mkdir -p "pages/preview/$SLUG"
+          cp -R _site/. "pages/preview/$SLUG/"
+          .github/scripts/preview-index.sh pages
+          cd pages
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Preview $SLUG at ${GITHUB_SHA::7}"
+          git push -q origin gh-pages
+      - name: Summary
+        run: echo "Preview: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/$REPO/preview/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
+
+  remove:
+    if: github.event_name == 'delete' && github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.event.ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove preview
+        run: |
+          slug=$(.github/scripts/slug.sh "$BRANCH")
+          .github/scripts/checkout-gh-pages.sh pages
+          [ -d "pages/preview/$slug" ] || exit 0
+          rm -rf "pages/preview/$slug"
+          .github/scripts/preview-index.sh pages
+          cd pages
+          git add -A
+          git commit -q -m "Remove preview $slug"
+          git push -q origin gh-pages
