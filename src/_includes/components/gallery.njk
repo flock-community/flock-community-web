@@ -17,3 +17,25 @@
   </div>
 </div>
 {%- endmacro -%}
+
+{#- Gallery slide with a centered counter and title only (/over-ons) -#}
+{%- macro galleryCountSlide(slide, n, total) -%}
+<div role="listitem" class="swiper-slide">
+  <div class="slide">
+    <div class="slider-content swip-slid">
+      <div class="gallery-box com-days">
+        <div class="justify-center">
+          <div class="boxtag-long count">
+            <div class="flex-wrapper"><div>{{ n }}</div><div>/{{ total }}</div></div>
+          </div>
+        </div>
+        <div class="gallery-pic">{% image slide.data.image, "", "image_cover", "100vw" %}</div>
+        <div>
+          <h3 class="heading">{{ slide.data.title }}</h3>
+          <p class="larger">{{ slide.data.text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endmacro -%}

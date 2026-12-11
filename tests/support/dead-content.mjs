@@ -9,4 +9,13 @@ export const DEAD_CONTENT = {
     // "Over ons" video pop-up: has a close interaction but nothing on this page opens it
     'body > .pop-up',
   ],
+  '/over-ons': [
+    // a second copy of the main nav inside the page tag, fixed at exactly the same position
+    '.page-tag .navbar_wrapper',
+    // empty three-column CMS blocks and a video teaser, all .hide at every width
+    '.flexbox-content_parent.hide',
+    '.video-cta.hide',
+    // video pop-up: its only trigger is the hidden .video-cta above
+    'body > .pop-up',
+  ],
 };
