@@ -1,0 +1,198 @@
+---
+layout: page.njk
+title: "Home - FLOCK. Community Software Engineering"
+description: "Flock.: a community of software engineering consultants helping clients with strategy, architecture, and execution. We listen, advise and implement. Our community offers jobs, events, workshops, and networking opportunities to help you grow your skills and build valuable connections. Join now and Fly High With The FLOCK."
+og:
+  title: "FLOCK. Community Software Consulting"
+  image: "/assets/images/63dbd1aadb6f388e5b3267ce_flock-samengestelde-groepsfoto-4mb.png"
+pageTag: 
+  beforeNav: true
+  links:
+    - { label: Community Days, url: /flock-community-days, color: "#0ae6ab" }
+    - { label: Over ons, url: /over-ons, color: "#f0e043" }
+    - { label: Flock. Days, url: /flock-hack-days, color: "#23e5db" }
+mobileTeam: [vincent-de-bruijn, angelo-groot, kasper-peulen, tom-westerhuis, goffert-van-gool, florian-putker, julius-van-dis, sjors-engels]
+featuredVideo: how-why-we-started-a-new-company
+quote: 
+  text: "“Pleasure in the job puts perfection in the work.” "
+  source: Aristotle, father of Western philosophy
+  author: vincent-de-bruijn
+  role: Software engineer bij Flock.
+featuredEvent: 
+  title: Hackweek Edition 10 YEARS
+  image: /assets/images/6aaa4d19b68e3f232997e825_david-tip-KeTZcPnlIjE-unsplash.jpg
+  host: /assets/images/6718a387c8f2be256c125a55_FLOCK_Bird_icon_10x10cm.png
+  text: "Van 21 t/m 26 september trekken alle Flock.ers een week lang samen op om te hacken op een (nog) geheime locatie. Extra bijzonder: dit jaar is het een jubileumeditie, want we doen het voor de 10e keer! Photo credits: David Tip on Unsplash"
+  link: "https://www.linkedin.com/posts/flockcommunity_flock-bestaat-dit-jaar-10-jaar-daarom-hielden-activity-7513538919259488256-BWec?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAAojLQB6JrqSFwc6kCMduK1ku0AMoCIFrc"
+  platforms: [linkedin]
+featuredCase: server-components-integration-at-bol
+---
+{%- from "components/youtube.njk" import youtube -%}
+{%- from "components/home.njk" import featuredEventCard, featuredCaseCard, latestPostCard with context -%}
+<header class="header">
+  {%- set videoSrc = "https://www.dropbox.com/s/z3nhmwiawd05pth/flock-video-slomo-reverse-compressed.mp4?raw=1&autoplay=1" %}{%- set videoClass = "" %}{% include "partials/hero-video.njk" %}
+  <div class="container flex-centered">
+    <h1 class="hero-title">Fly HigH <br>with The Flock.<br></h1>
+    {% include "partials/team.njk" %}
+    <div class="sub_wrapper">
+      <p class="hero-paragraph home">Wat AI niet kan, doen wij wel: luisteren, echt begrijpen, adviseren. Wij zijn een community van software engineering consultants. We bouwen niet alleen - wij denken mee over strategie, architectuur en implementatie. Flock.: elkaar inspireren, risico’s durven nemen en samen steeds (nog) beter worden.</p>
+      <a href="/over-ons" class="button">Meer over Flock</a>
+    </div>
+  </div>
+</header>
+<section class="section light pattern">
+  <div class="container">
+    <h2 class="text-centered animate-in">Dit is Flock.</h2>
+    <div class="flexbox-content_parent com-days">
+      <div class="flexbox-child">
+        <div class="content animate-in">
+          <div class="box_tag-top">
+            <div class="tag green page">Software engineering</div>
+          </div>
+          <div class="box box-dark">
+            <h3 class="text-centered">de beste consultants</h3>
+            <div class="thumbnail-image_parent-small">{% image "/assets/images/67054efed4a642937dfa8bcd_22.png", "Alt Text", "image_cover", "(max-width: 1200px) 100vw, 1200px" %}</div>
+            <p class="text-centered larger">Onze consultants zijn ook ervaren engineers. Super slim, enthousiast en uitstekend in communicatie - en wie zegt dat perfectie niet bestaat?<br></p>
+          </div>
+          <div class="box_button-footer"><a href="/over-ons" class="button green no-margin"><div class="button-content"><div class="text-button">Over Flock.</div></div></a></div>
+        </div>
+      </div>
+      <div class="flexbox-child _33">
+        <div class="content animate-in">
+          <div class="box_tag-top">
+            <div class="tag yellow page">Community</div>
+          </div>
+          <div class="box box-dark">
+            <h3 class="text-centered">unieke community </h3>
+            <div class="thumbnail-image_parent-small">{% image "/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg", "Alt Text", "image_cover", "(max-width: 1600px) 100vw, 1600px" %}</div>
+            <p class="text-centered larger">Flock. software engineering consultants, klanten en partners vormen samen de Flock. Community: een ecosysteem waar de wildste ideeën werkelijkheid worden.<br></p>
+          </div>
+          <div class="box_button-footer"><a href="/events" class="button yellow no-margin"><div class="button-content"><div class="text-button">Onze events</div></div></a></div>
+        </div>
+      </div>
+      <div class="flexbox-child _33">
+        <div class="content animate-in">
+          <div class="box_tag-top">
+            <div class="tag page">Klanten</div>
+          </div>
+          <div class="box box-dark">
+            <h3 class="text-centered">echt betrokken </h3>
+            <div class="thumbnail-image_parent-small">{% image "/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg", "Alt Text", "image_cover", "(max-width: 1600px) 100vw, 1600px" %}</div>
+            <p class="text-centered larger">Ons doel is niet <em>meer</em>, maar <em>beter</em>: in nauwe samenwerking met onze klanten bedenken wij altijd de optimale oplossingen. We gaan samen voor het beste resultaat.<br></p>
+          </div>
+          <div class="box_button-footer"><a href="/cases" class="button no-margin"><div class="button-content"><div class="text-button">Onze cases</div></div></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="clients-section rotated">
+  <div class="marque clients">
+    <div class="collection-list-wrapper-2">
+      <div role="list" class="collection-list">
+        {%- for org in collections.organisations | where("kind", "client") | sort(false, false, "data.order") %}
+        <div role="listitem" class="collection-item">{% image org.data.logo, "", "image", "100vw" %}</div>
+        {%- endfor %}
+      </div>
+    </div>
+    <div>
+      <div role="list" class="collection-list">
+        {%- for org in collections.organisations | where("kind", "client") | sort(false, false, "data.order") %}
+        <div role="listitem" class="collection-item">{% image org.data.logo, "", "image", "100vw" %}</div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<section class="section no-padding-bottom no-padding-sides">
+  <div class="container margin">
+    <h2 class="text-centered animate-in">What&#x27;s Happening @ Flock.</h2>
+    <p class="text-centered margin-bottom_m animate-in larger"><a href="https://www.linkedin.com/company/flockcommunity/?viewAsMember=true" target="_blank" class="link-3">Volg onze nieuwe updates</a></p>
+  </div>
+  <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" class="_100-width">
+  <div class="container">
+    <div class="container small margin">
+      <div class="_100-width">
+        <div role="list" class="_100-width">
+          {%- set video = (collections.videos | bySlugs([featuredVideo]))[0] %}
+          <div role="listitem" class="_100-width">
+            <article class="content animate-in">
+              <div class="box_tag-top">
+                <div class="tag">{{ video.date | dmy }}</div>
+                {%- if video.data.duration %}
+                <div class="tag yellow length">{{ video.data.duration }}</div>
+                {%- endif %}
+              </div>
+              <div class="box">
+                <div class="video-item-title">
+                  <h3 class="text-centered">{{ video.data.title }}</h3>
+                </div>
+                <div class="_100-width">
+                  {{ youtube(video.data.youtube, video.data.title) }}
+                </div>
+                <div class="video-item-p">
+                  <p class="text-center text-centered">{{ video.data.description }}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section no-padding-bottom no-padding-sides">
+  <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" class="_100-width">
+  <div class="container">
+    <div class="collection-list-wrapper-3">
+      <div role="list">
+        {%- set author = (collections.people | bySlugs([quote.author]))[0] %}
+        <div role="listitem" class="quote-wrapper animate-in">
+          <div class="head-wrapper_onpage animate-in">{% image author.data.photo, "", "head-img", "100vw" %}</div>
+          <div class="quote-div animate-in">
+            <div class="quote-max-width">
+              <p class="quote">{{ quote.text }}</p>
+            </div>
+            <p class="cap-head">{{ quote.source }}</p>
+            <div class="flex-wrapper">
+              <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" class="small-line">
+              <p>{{ author.data.name }} - {{ quote.role }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" class="_100-width">
+</section>
+<section class="section">
+  <div class="columns-3">
+    <div class="col">
+      <div class="container small margin">
+        <div class="_100-width animate-in">
+          <div role="list" class="_100-width">
+            {{ featuredEventCard(featuredEvent) }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="container small margin">
+        <div class="_100-width animate-in">
+          <div role="list" class="_100-width">
+            {{ featuredCaseCard((collections.cases | bySlugs([featuredCase]))[0]) }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="container small margin">
+        <div class="_100-width animate-in">
+          <div role="list" class="_100-width">
+            {{ latestPostCard(collections.postsByDate[0]) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

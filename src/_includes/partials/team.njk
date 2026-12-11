@@ -1,0 +1,20 @@
+{#- Team faces: every team member (shuffled, 7 kept) and, for small screens, a hand-picked
+    list from the page's front matter (mobileTeam: [people slugs]). -#}
+{%- from "components/team.njk" import teamMember -%}
+<div class="team">
+  <div class="hero-team_collection-wrapper">
+    {#- shuffled client-side; only the first 7 stay (see modules/team.js) #}
+    <div role="list" class="hero-team_collection-list" data-team-shuffle="7">
+      {%- for person in collections.people | where("team", true) | sort(false, false, "data.order") %}
+      <div role="listitem" class="hero-team_collection-item">{{ teamMember(person) }}</div>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="smallerscreens">
+    <div role="list" class="hero-team_collection-list">
+      {%- for person in collections.people | bySlugs(mobileTeam) %}
+      <div role="listitem" class="hero-team_collection-item_smallerscreens animate-in">{{ teamMember(person) }}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</div>

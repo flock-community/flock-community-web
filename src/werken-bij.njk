@@ -3,13 +3,13 @@ layout: page.njk
 title: Werken bij - FLOCK. Community Software Engineering
 description: "Flock.: a community of software engineering consultants helping clients with strategy, architecture, and execution. We listen, advise and implement. Our community offers jobs, events, workshops, and networking opportunities to help you grow your skills and build valuable connections. Join now and Fly High With The FLOCK."
 pageTag: { label: Werken bij, class: green, nested: true }
+mobileTeam: [sjors-engels, jerre-van-veluw, cees-jansen, tobias-kuppens-groot, tom-westerhuis, yvonne-haagsma, goffert-van-gool, angelo-groot]
 featuredCases:
   - aigentic-your-tireless-ai-employee
   - wirespec
   - bol-com-from-monolith-to-microservice
 ---
 {%- from "components/youtube.njk" import youtube -%}
-{%- from "components/team.njk" import teamMember -%}
 {%- from "components/gallery.njk" import gallerySlide -%}
 {%- from "components/case-card.njk" import featuredCase -%}
 <section class="section werken-bij">
@@ -39,23 +39,7 @@ featuredCases:
       </div>
     </div>
     <div class="team_wrapper-werken-bij animate-in">
-      <div class="team">
-        <div class="hero-team_collection-wrapper">
-          {#- shuffled client-side; only the first 7 stay (see modules/team.js) #}
-          <div role="list" class="hero-team_collection-list" data-team-shuffle="7">
-            {%- for person in collections.people | where("team", true) | sort(false, false, "data.order") %}
-            <div role="listitem" class="hero-team_collection-item">{{ teamMember(person) }}</div>
-            {%- endfor %}
-          </div>
-        </div>
-        <div class="smallerscreens">
-          <div role="list" class="hero-team_collection-list">
-            {%- for person in collections.people | having("mobileOrder") | sort(false, false, "data.mobileOrder") %}
-            <div role="listitem" class="hero-team_collection-item_smallerscreens animate-in">{{ teamMember(person) }}</div>
-            {%- endfor %}
-          </div>
-        </div>
-      </div>
+      {% include "partials/team.njk" %}
     </div>
     <div class="container small">
       <div class="join">

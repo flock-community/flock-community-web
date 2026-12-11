@@ -11,15 +11,13 @@ const file = (src) => imagePath(src);
 const PEOPLE = 'src/_collections/people';
 clearMarkdown(PEOPLE);
 const people = new Map(); // image path -> slug
-// the small-screen team grid is a hand-picked subset in its own order
-const mobileOrder = new Map(load('werken-bij').querySelectorAll('.smallerscreens .name').map((n, i) => [text(n), i + 1]));
 load('werken-bij').querySelectorAll('.hero-team_collection-item').forEach((item, i) => {
   const img = item.querySelector('img');
   recordSrcset(img);
   const name = text(item.querySelector('.name'));
   const slug = slugify(name);
   people.set(file(img.getAttribute('src')), slug);
-  writeMarkdown(`${PEOPLE}/${slug}.md`, { name, order: i + 1, photo: file(img.getAttribute('src')), team: true, mobileOrder: mobileOrder.get(name) });
+  writeMarkdown(`${PEOPLE}/${slug}.md`, { name, order: i + 1, photo: file(img.getAttribute('src')), team: true });
 });
 
 // --- posts
@@ -35,6 +33,12 @@ for (const [page, cat] of [['blog-persoonlijk', 'persoonlijk'], ['blog-technisch
     if (p) summary[title] = p.text.replace(/\s+/g, ' ');
     recordSrcset(card.querySelector('.image_cover'));
   });
+}
+// the homepage shows the latest post with an excerpt
+const excerpt = {};
+{
+  const latest = load('index').querySelectorAll('.columns-3 > div')[2];
+  excerpt[text(latest.querySelector('h3'))] = latest.querySelector('p').text.replace(/\s+/g, ' ').trim();
 }
 const PLATFORM = { '613235e03bfb63e46ec2e04d': 'linkedin', '613235ec69b7211a09a8f525': 'meetup', '61274cce45fc8217d489bea3': 'medium' };
 let unknown = 0;
@@ -63,6 +67,7 @@ load('blog').querySelectorAll('.flexbox-child').forEach((card) => {
     image: file(thumb.getAttribute('src')),
     imageAlt: thumb.getAttribute('alt') !== title ? thumb.getAttribute('alt') : undefined,
     summary: summary[title],
+    excerpt: excerpt[title],
     url: link.getAttribute('href'),
     platforms: platforms.length ? platforms : undefined,
     authors: authors.length ? authors : undefined,

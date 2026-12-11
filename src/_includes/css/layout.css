@@ -302,19 +302,24 @@
   display: flex;
 }
 
-/* .columns-2 / .column-3 were Webflow grid rows/columns (.w-row, .w-col.w-col-4.w-col-stack) */
+/* .columns-2 / .columns-3 were Webflow grid rows (.w-row); .column-3 / .col were
+   columns (.w-col.w-col-4.w-col-stack) */
 .columns-2::before,
-.columns-2::after {
+.columns-2::after,
+.columns-3::before,
+.columns-3::after {
   content: " ";
   grid-area: 1 / 1 / 2 / 2;
   display: table;
 }
 
-.columns-2::after {
+.columns-2::after,
+.columns-3::after {
   clear: both;
 }
 
-.column-3 {
+.column-3,
+.col {
   float: left;
   width: 33.3333%;
   min-height: 1px;
@@ -1123,7 +1128,8 @@
 }
 
 @media screen and (max-width: 991px) {
-  .column-3 {
+  .column-3,
+  .col {
       width: 100%;
       left: auto;
       right: auto;
