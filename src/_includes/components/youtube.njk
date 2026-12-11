@@ -1,4 +1,4 @@
-{#- Direct YouTube embed. Usage: {{ youtube(id, title, ratio) }}; ratio = height/width (default 480/854) -#}
-{%- macro youtube(id, title, ratio) -%}
-<div style="padding-top:{{ (ratio or 480/854) * 100 }}%" class="video-embed"><iframe src="https://www.youtube.com/embed/{{ id }}" title="{{ title or 'YouTube video' }}" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+{#- Direct YouTube embed. Usage: {{ youtube(id, title, ratio, class) }}; ratio = height/width (default 480/854) -#}
+{%- macro youtube(id, title, ratio, cls) -%}
+<div style="padding-top:{{ (ratio or 480/854) * 100 }}%" class="{% if cls %}{{ cls }} {% endif %}video-embed"><iframe src="https://www.youtube.com/embed/{{ id }}" title="{{ title or 'YouTube video' }}" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 {%- endmacro -%}

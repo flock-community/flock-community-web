@@ -1,0 +1,96 @@
+---
+layout: page.njk
+title: Werken bij - FLOCK. Community Software Engineering
+description: "Flock.: a community of software engineering consultants helping clients with strategy, architecture, and execution. We listen, advise and implement. Our community offers jobs, events, workshops, and networking opportunities to help you grow your skills and build valuable connections. Join now and Fly High With The FLOCK."
+pageTag: { label: Werken bij, class: green, nested: true }
+featuredCases:
+  - aigentic-your-tireless-ai-employee
+  - wirespec
+  - bol-com-from-monolith-to-microservice
+---
+{%- from "components/youtube.njk" import youtube -%}
+{%- from "components/team.njk" import teamMember -%}
+{%- from "components/gallery.njk" import gallerySlide -%}
+{%- from "components/case-card.njk" import featuredCase -%}
+<section class="section werken-bij">
+  <div class="werken-bij-wrap">
+    <div class="container flex-centered">
+      <h1 class="hero-title">join flock.</h1>
+    </div>
+    <div class="container">
+      <figure class="play-icon">
+        <div class="play-video-icon _100">{% include "icons/play.svg" %}</div>
+        <div class="play-video-icon _100 mobile">{% include "icons/play-round.svg" %}</div>
+      </figure>
+      {{ youtube("vNFqJgd9Igc", "FLOCK JAAROVERZICHT 2022 | REWIND", 0.5617021276595745, "video-2 animate-in") }}
+    </div>
+    <h2 class="heading-10 animate-in">wij zijn op zoek naar</h2>
+    <div class="vacatures">
+      <div class="columns-2 animate-in">
+        <div class="column-3 hide"></div>
+        <div class="column-3">
+          <div class="gallery-box-full-stack-engineer">
+            <h1 class="heading-8"><strong class="boxtag-long-blue">ENTHOUSIASTE ENGINEERS</strong></h1>
+            <p class="paragraph-2"><strong class="bold-text-7"><br>Wil jij je technisch en persoonlijk blijven ontwikkelen? Jezelf uitdagen en samen met gelijkgestemden elke dag een beetje beter worden? Dan is Flock. de werkgever voor jou! Wij zijn een community van gepassioneerde software engineers die elkaar naar grotere hoogten brengen. Kennis delen en elkaar inspireren staat centraal bij Flock.<br><br>Elke twee weken organiseren we de Flock. Dag, waar we samenwerken aan innovatieve projecten. Op deze dag delen toonaangevende tech leads en software architecten uit de markt hun kennis. We houden het niet voor onszelf: we delen graag met elkaar en met engineers buiten Flock. op een meetup of door middel van een blogpost. Werk je op de Flock. dag aan een project en heb je meer tijd nodig, dan kun je een hack week inplannen. Dit betekent samen met een collega een week werken aan een opensource project of een talk voorbereiden voor een conferentie.<br><br>Regelmatig bezoeken we conferenties of we trekken onszelf terug op een mooie locatie om een aantal dagen met elkaar te hacken. En omdat we van gezelligheid houden staan Flock. borrels bekend als dé plek om de beste engineers te ontmoeten onder het genot van een drankje of meer (meestal meer).<br><br>Vanuit ons kantoor in Utrecht werken we aan opdrachten en projecten voor onze klanten. Flock. engineers tonen lef en werken samen met de klant aan de juiste technische oplossing. We staan bij onze klanten bekend dat we de leiding nemen en met creatieve oplossingen komen voor complexe vraagstukken. Het is dan ook geen verrassing dat meerdere klanten expliciet naar Flock. engineers vragen. Wij maken het verschil op de IT-planeet.<br><br>Bij Flock. hebben we altijd plek voor gepassioneerde software engineers. De meeste engineers zijn full stack en hebben een specialisme in front-end, backend of test automation. Ben jij een software engineer en wil jij je snel ontwikkelen en het verschil maken, kom gerust langs voor een kop koffie en ga weer naar huis met een te gekke Flock. zonnebril op.</strong></p>
+            <a href="/contact" class="button-copy">Neem contact op</a>
+          </div>
+        </div>
+        <div class="column-3 hide"></div>
+      </div>
+    </div>
+    <div class="team_wrapper-werken-bij animate-in">
+      <div class="team">
+        <div class="hero-team_collection-wrapper">
+          {#- shuffled client-side; only the first 7 stay (see modules/team.js) #}
+          <div role="list" class="hero-team_collection-list" data-team-shuffle="7">
+            {%- for person in collections.people | where("team", true) | sort(false, false, "data.order") %}
+            <div role="listitem" class="hero-team_collection-item">{{ teamMember(person) }}</div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="smallerscreens">
+          <div role="list" class="hero-team_collection-list">
+            {%- for person in collections.people | having("mobileOrder") | sort(false, false, "data.mobileOrder") %}
+            <div role="listitem" class="hero-team_collection-item_smallerscreens animate-in">{{ teamMember(person) }}</div>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container small">
+      <div class="join">
+        <h3 class="animate-in">Fly Higher with us?</h3>
+        <p class="hero-paragraph wider animate-in"><br>Ben jij toe aan de volgende stap in je carrière?</p>
+        <a href="/contact" class="button animate-in no-margin-tablet">Neem contact op</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="desktop-gallery-section comdays-page">
+  <div class="container">
+    <h2 class="text-centered animate-in">Deel jij dezelfde passie?</h2>
+  </div>
+  <div class="gallery-wrapper">
+    <div class="swiper" data-carousel>
+      <div role="list" class="swiper-wrapper">
+        {%- set slides = collections.gallery | sort(false, false, "data.order") %}
+        {%- for slide in slides %}
+        {{ gallerySlide(slide, loop.index, slides.length) }}
+        {%- endfor %}
+      </div>
+    </div>
+    {%- set controlsClass = "com-days werken-bij" %}{% include "partials/carousel-controls.njk" %}
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <h2 class="animate-in">Uitgelichte cases</h2>
+    <div>
+      <div role="list" class="flexbox-content_parent">
+        {%- for item in collections.cases | bySlugs(featuredCases) %}
+        {{ featuredCase(item) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>

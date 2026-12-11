@@ -302,6 +302,32 @@
   display: flex;
 }
 
+/* .columns-2 / .column-3 were Webflow grid rows/columns (.w-row, .w-col.w-col-4.w-col-stack) */
+.columns-2::before,
+.columns-2::after {
+  content: " ";
+  grid-area: 1 / 1 / 2 / 2;
+  display: table;
+}
+
+.columns-2::after {
+  clear: both;
+}
+
+.column-3 {
+  float: left;
+  width: 33.3333%;
+  min-height: 1px;
+  padding-left: 10px;
+  padding-right: 10px;
+  position: relative;
+}
+
+/* in the original, the column's own display beats .hide on wide screens */
+.column-3.hide {
+  display: grid;
+}
+
 .column-3 {
   grid-column-gap: 0px;
   grid-row-gap: 0px;
@@ -1093,5 +1119,13 @@
       padding-bottom: 0;
       padding-left: 24px;
       padding-right: 24px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+  .column-3 {
+      width: 100%;
+      left: auto;
+      right: auto;
     }
 }

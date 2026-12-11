@@ -11,13 +11,15 @@ const file = (src) => imagePath(src);
 const PEOPLE = 'src/_collections/people';
 clearMarkdown(PEOPLE);
 const people = new Map(); // image path -> slug
+// the small-screen team grid is a hand-picked subset in its own order
+const mobileOrder = new Map(load('werken-bij').querySelectorAll('.smallerscreens .name').map((n, i) => [text(n), i + 1]));
 load('werken-bij').querySelectorAll('.hero-team_collection-item').forEach((item, i) => {
   const img = item.querySelector('img');
   recordSrcset(img);
   const name = text(item.querySelector('.name'));
   const slug = slugify(name);
   people.set(file(img.getAttribute('src')), slug);
-  writeMarkdown(`${PEOPLE}/${slug}.md`, { name, order: i + 1, photo: file(img.getAttribute('src')), team: true });
+  writeMarkdown(`${PEOPLE}/${slug}.md`, { name, order: i + 1, photo: file(img.getAttribute('src')), team: true, mobileOrder: mobileOrder.get(name) });
 });
 
 // --- posts

@@ -50,3 +50,25 @@
   </div>
 </div>
 {%- endmacro -%}
+
+{#- Featured case card (/werken-bij). Usage: {{ featuredCase(item) }} -#}
+{%- macro featuredCase(item) -%}
+<div role="listitem" class="flexbox-child _33 more-padding">
+  <article class="content animate-in">
+    <div class="div-block-3">
+      <div class="_100-width justify-center">
+        <div role="list" class="techno-case-top-icons">
+          {%- for t in item.data.technologies %}
+          <div role="listitem" class="technologie-icon_box"><img src="{{ (t | tech).icon | url_encode_path }}" loading="lazy" alt="{{ (t | tech).name }}" class="techno-icon"></div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="case-small">
+      <h3 class="text-centered">{{ item.data.title }}</h3>
+      <div class="thumbnail-image_parent-small">{% image item.data.thumbnail, "Alt Text", "image_cover", "(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 77vw, 22vw" %}</div>
+    </div>
+    <div class="box_button-footer"><a href="{{ item.url | cleanUrl }}"{% if item.data.color %} style="background-color:{{ item.data.color }}"{% endif %} class="button no-margin"><div class="button-content"><div class="text-button">Bekijk deze case</div></div></a></div>
+  </article>
+</div>
+{%- endmacro -%}

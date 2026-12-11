@@ -178,9 +178,27 @@
   z-index: 9;
   justify-content: center;
   align-items: center;
-  display: flex;
+  display: none;
   position: absolute;
   inset: 0%;
+}
+
+/* hover-face: the name pops in with an elastic scale, and shrinks away on mouse-out */
+.name-overlay {
+  transform: scale(0);
+  transition: transform .3s cubic-bezier(.55, .085, .68, .53), display .3s allow-discrete;
+}
+
+.hero-team_member:hover .name-overlay {
+  display: flex;
+  transform: scale(1);
+  transition: transform 1s var(--ease-out-elastic), display 0s allow-discrete;
+}
+
+@starting-style {
+  .hero-team_member:hover .name-overlay {
+    transform: scale(.7);
+  }
 }
 
 .team {
@@ -443,4 +461,13 @@
       width: 130vw;
       overflow: scroll;
     }
+}
+
+/* team faces form an arc on wide screens (was an inline <style> on the Webflow pages) */
+@media screen and (min-width: 1024px) {
+  .hero-team_collection-item:nth-child(2) { margin-top: -60px; }
+  .hero-team_collection-item:nth-child(3) { margin-top: -120px; }
+  .hero-team_collection-item:nth-child(4) { margin-top: -170px; }
+  .hero-team_collection-item:nth-child(5) { margin-top: -120px; }
+  .hero-team_collection-item:nth-child(6) { margin-top: -60px; }
 }

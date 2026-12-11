@@ -1,0 +1,19 @@
+{#- "About" gallery carousel slide. Usage: {{ gallerySlide(slide, n, total) }} -#}
+{%- macro gallerySlide(slide, n, total) -%}
+<div role="listitem" class="swiper-slide">
+  <div class="slide">
+    <div class="slider-content swip-slid">
+      <div class="gallery-box">
+        <div class="boxtag-long dark werken-bij">
+          <div class="flex-wrapper"><div>{{ n }}</div><div>/{{ total }}</div></div>
+        </div>
+        <div class="gallery-pic">{% image slide.data.image, slide.data.imageAlt or slide.data.title, "image_cover", "(max-width: 479px) 87vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 32vw" %}</div>
+        <div>
+          <h3>{{ slide.data.title }}</h3>
+          <p>{{ slide.data.text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endmacro -%}

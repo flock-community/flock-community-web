@@ -17,6 +17,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('cleanUrl', (url = '') => url.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/');
   eleventyConfig.addFilter('url_encode_path', encodePath);
   eleventyConfig.addFilter('head', (list = [], n) => list.slice(0, n));
+  eleventyConfig.addFilter('having', (list = [], key) => list.filter((item) => item.data[key] != null && item.data[key] !== false));
   eleventyConfig.addFilter('where', (list = [], key, value) => list.filter((item) => item.data[key] === value));
   eleventyConfig.addFilter('exceptUrl', (list = [], url) => list.filter((item) => item.url !== url));
   eleventyConfig.addFilter('bySlugs', (list = [], slugs = []) => slugs.map((s) => list.find((item) => item.page.fileSlug === s)).filter(Boolean));

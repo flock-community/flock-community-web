@@ -440,3 +440,24 @@
       margin-right: 5px;
     }
 }
+
+/* Vanilla carousel (was Swiper): spacing between slides */
+.swiper-slide {
+  margin-right: 10px;
+}
+
+[data-carousel] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+[data-carousel].is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@media screen and (min-width: 768px) {
+  .swiper-slide {
+    margin-right: 32px;
+  }
+}

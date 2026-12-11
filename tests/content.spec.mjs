@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test';
 import { BASELINE, CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.mjs';
 import { contentSnapshot, preparePage } from './support/snapshot.mjs';
 import { cached, slug } from './support/cache.mjs';
+import { DEAD_CONTENT } from './support/dead-content.mjs';
 
 for (const path of SELECTED_PAGES) {
   test.describe(`content ${path}`, () => {
@@ -14,6 +15,7 @@ for (const path of SELECTED_PAGES) {
       expected = JSON.parse(await cached(`content/${slug(path)}.json`, async () => {
         const page = await browser.newPage();
         await preparePage(page, BASELINE + path, VIEWPORTS.desktop);
+        await page.evaluate((sels) => sels.forEach((s) => document.querySelectorAll(s).forEach((el) => el.remove())), DEAD_CONTENT[path] ?? []);
         const snap = await contentSnapshot(page);
         await page.close();
         return JSON.stringify(snap, null, 2);
