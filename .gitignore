@@ -1,0 +1,7 @@
+node_modules/
+_site/
+test-results/
+playwright-report/
+.DS_Store
+# scraped binary assets (~120MB) - kept local until asset-hosting decision is made
+scraped/assets/
